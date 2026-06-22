@@ -1,0 +1,2480 @@
+
+    <!-- SecciÃ³n Hero: PresentaciÃ³n y Calculadora de Cambio -->
+    <header *ngIf="!isAyuda() && !isContacto()"
+      class="relative bg-gradient-to-b from-[#04142E] via-altok-night to-altok-deep text-white overflow-hidden pb-20 sm:pb-28 lg:pb-32 pt-8 sm:pt-10 lg:pt-12 px-4 sm:px-6 lg:px-8">
+
+      <div [style.opacity]="tipoCambio() === 'BOB_TO_PEN' ? '0.75' : '0'"
+        class="absolute inset-0 bg-[url('/assets/images/salar-de-uyuni.jpg')] bg-cover bg-center transition-opacity duration-700 pointer-events-none z-0">
+      </div>
+
+      <div [style.opacity]="tipoCambio() === 'PEN_TO_BOB' ? '0.75' : '0'"
+        class="absolute inset-0 bg-[url('/assets/images/machu-picchu.jpg')] bg-cover bg-center transition-opacity duration-700 pointer-events-none z-0">
+      </div>
+
+      <div
+        class="absolute inset-0 bg-gradient-to-r from-[#04142E] via-[#04142E] via-50% to-transparent pointer-events-none z-0">
+      </div>
+
+      <!-- Fondo sÃ³lido decorativo (solo visible en la vista de Empresas) -->
+      <div *ngIf="!isPersonas() && !isPromociones()"
+        class="absolute inset-0 bg-[#04142E] pointer-events-none z-1">
+      </div>
+
+      <div
+        class="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-500/10 rounded-full blur-3xl -mr-60 -mt-60 pointer-events-none z-0">
+      </div>
+      <div
+        class="absolute bottom-0 left-0 w-[600px] h-[400px] bg-blue-500/5 rounded-full blur-3xl -ml-80 -mb-40 pointer-events-none z-0">
+      </div>
+
+      <div class="max-w-7xl mx-auto relative z-20">
+
+        <div *ngIf="isPersonas() && !isPromociones()"
+          class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-start animate-fade-in">
+
+          <div class="lg:col-span-7 space-y-6 lg:space-y-8 relative order-2 lg:order-1 flex flex-col items-start">
+
+            <div class="w-full flex justify-center lg:justify-center lg:-translate-x-28 lg:-translate-y-4 my-2">
+              <div
+                class="inline-flex bg-white/10 p-1 rounded-full border border-white/10 backdrop-blur-sm shadow-lg animate-fade-in">
+                <button
+                  (click)="isPersonas.set(true); isPromociones.set(false); isAyuda.set(false); isContacto.set(false); isMobileMenuOpen.set(false)"
+                  [class]="isPersonas() && !isPromociones() && !isAyuda() && !isContacto() ? 'bg-white text-slate-900 font-extrabold shadow-md' : 'text-white/80 hover:text-white'"
+                  class="px-7 py-2.5 rounded-full text-sm transition duration-200 cursor-pointer border-none font-bold">
+                  Personas
+                </button>
+                <button
+                  (click)="isPersonas.set(false); isPromociones.set(false); isAyuda.set(false); isContacto.set(false); isMobileMenuOpen.set(false)"
+                  [class]="!isPersonas() && !isPromociones() && !isAyuda() && !isContacto() ? 'bg-white text-slate-900 font-extrabold shadow-md' : 'text-white/80 hover:text-white'"
+                  class="px-7 py-2.5 rounded-full text-sm transition duration-200 cursor-pointer border-none font-bold">
+                  Empresas
+                </button>
+              </div>
+            </div>
+
+            <div class="max-w-[540px] space-y-4 lg:space-y-6">
+              <h1
+                class="text-2xl sm:text-3xl lg:text-5xl xl:text-6xl font-extrabold tracking-tight leading-tight text-white font-display">
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#0B63FF] to-[#12D6EB]">Cambia
+                  Altok</span> tus <span class="text-[#21F0D2]">Bolivianos</span> y <span class="text-[#12D6EB]">Soles
+                  online</span>
+              </h1>
+            </div>
+
+            <div class="w-full flex flex-col md:flex-row items-center md:items-start gap-4 lg:gap-8 mt-6 relative z-20">
+
+              <div class="flex items-center gap-6 w-full max-w-[280px] shrink-0 mx-auto md:mx-0 text-left">
+                
+                <div class="flex-1 flex flex-col justify-center animate-fade-in">
+                  <span class="text-xl sm:text-2xl font-black text-white font-display tracking-tight leading-none">+ 5K</span>
+                  <span class="text-[9px] sm:text-[10px] text-white/60 font-semibold tracking-wide leading-tight mt-1">Operaciones realizadas</span>
+                </div>
+
+                <div class="w-px h-10 bg-white/20 self-center shrink-0"></div>
+
+                <div class="flex-1 flex flex-col justify-center animate-fade-in">
+                  <span class="text-xl sm:text-2xl font-black text-white font-display tracking-tight leading-none">+ 2K</span>
+                  <span class="text-[9px] sm:text-[10px] text-white/60 font-semibold tracking-wide leading-tight mt-1">Usuarios registrados</span>
+                </div>
+
+              </div>
+
+              <div class="max-w-[280px] w-full mx-auto md:mx-0 lg:translate-x-44 lg:-translate-y-28 xl:translate-x-48 xl:-translate-y-32">
+                <app-better-rate-upload></app-better-rate-upload>
+              </div>
+
+            </div>
+
+            <div class="lg:hidden relative w-full h-48 z-10 pointer-events-none select-none overflow-hidden my-4">
+
+              <div
+                [ngClass]="tipoCambio() === 'BOB_TO_PEN' ? 'translate-x-0 opacity-100' : 'translate-x-[120%] opacity-0'"
+                class="absolute inset-0 flex justify-center items-center transition-all duration-700 ease-out">
+                <div class="w-48 h-48 animate-float-sway">
+                  <img src="assets/images/bolivia_hand_cash.png" alt="Billetes Bolivianos"
+                    class="w-full h-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.2)]" />
+                </div>
+              </div>
+
+              <div
+                [ngClass]="tipoCambio() === 'PEN_TO_BOB' ? 'translate-x-0 opacity-100' : 'translate-x-[120%] opacity-0'"
+                class="absolute inset-0 flex justify-center items-center transition-all duration-700 ease-out">
+                <div class="w-48 h-48 animate-float-sway">
+                  <img src="assets/images/peru_hand_cash.png" alt="Billetes Soles"
+                    class="w-full h-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.2)]" />
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="lg:col-span-5 relative order-1 lg:order-2">
+
+            <div
+              class="hidden lg:block absolute -right-[230px] xl:-right-[270px] -bottom-[70px] w-72 h-72 z-30 pointer-events-none select-none">
+
+              <div
+                [ngClass]="tipoCambio() === 'BOB_TO_PEN' ? 'translate-x-0 opacity-100' : 'translate-x-[120%] opacity-0'"
+                class="absolute inset-0 transition-all duration-700 ease-out">
+                <div class="w-full h-full animate-float-sway">
+                  <img src="assets/images/bolivia_hand_cash.png" alt="Billetes Bolivianos"
+                    class="w-full h-full object-contain drop-shadow-[0_15px_30px_rgba(0,0,0,0.2)]" />
+                </div>
+              </div>
+
+              <div
+                [ngClass]="tipoCambio() === 'PEN_TO_BOB' ? 'translate-x-0 opacity-100' : 'translate-x-[120%] opacity-0'"
+                class="absolute inset-0 transition-all duration-700 ease-out">
+                <div class="w-full h-full animate-float-sway">
+                  <img src="assets/images/peru_hand_cash.png" alt="Billetes Soles"
+                    class="w-full h-full object-contain drop-shadow-[0_15px_30px_rgba(0,0,0,0.2)]" />
+                </div>
+              </div>
+
+            </div>
+
+            <div class="relative p-3 sm:p-4 lg:p-5 w-full max-w-[390px] mx-auto lg:mr-0 lg:ml-auto lg:mt-4 bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl shadow-xl">
+              <app-calculator></app-calculator>
+            </div>
+          </div>
+        </div>
+        <div *ngIf="!isPersonas() && !isPromociones()"
+          class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center animate-fade-in">
+          <div class="lg:col-span-6 space-y-6 lg:space-y-8 relative order-1 lg:order-1 flex flex-col items-start">
+            <div class="w-full flex justify-center lg:justify-center lg:-translate-x-28 lg:-translate-y-4 my-2">
+              <div
+                class="inline-flex bg-white/10 p-1 rounded-full border border-white/10 backdrop-blur-sm shadow-lg animate-fade-in">
+                <button
+                  (click)="isPersonas.set(true); isPromociones.set(false); isAyuda.set(false); isContacto.set(false); isMobileMenuOpen.set(false)"
+                  [class]="isPersonas() && !isPromociones() && !isAyuda() && !isContacto() ? 'bg-white text-slate-900 font-extrabold shadow-md' : 'text-white/80 hover:text-white'"
+                  class="px-7 py-2.5 rounded-full text-sm transition duration-200 cursor-pointer border-none font-bold">
+                  Personas
+                </button>
+                <button
+                  (click)="isPersonas.set(false); isPromociones.set(false); isAyuda.set(false); isContacto.set(false); isMobileMenuOpen.set(false)"
+                  [class]="!isPersonas() && !isPromociones() && !isAyuda() && !isContacto() ? 'bg-white text-slate-900 font-extrabold shadow-md' : 'text-white/80 hover:text-white'"
+                  class="px-7 py-2.5 rounded-full text-sm transition duration-200 cursor-pointer border-none font-bold">
+                  Empresas
+                </button>
+              </div>
+            </div>
+
+            <h1
+              class="text-2xl sm:text-3xl lg:text-5xl xl:text-6xl font-extrabold tracking-tight leading-tight text-white font-display text-center lg:text-left mx-auto lg:mx-0">
+              El <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 to-cyan-200">mejor tipo de
+                cambio</span> para <span class="text-[#cbd5e1]">tu empresa</span>
+            </h1>
+            <p class="text-lg text-white/80 max-w-xl font-light text-center lg:text-left mx-auto lg:mx-0">
+              Rentabiliza las operaciones de tu negocio con la cotizaciÃ³n mÃ¡s competitiva del mercado peruano. ObtÃ©n
+              asesorÃ­a dedicada para operaciones de tesorerÃ­a.
+            </p>
+
+            <div class="pt-4 w-full flex justify-center lg:justify-start">
+              <a href="https://wa.me/51922340125" target="_blank"
+                class="inline-flex items-center justify-center gap-3 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold px-8 py-4 rounded-2xl shadow-xl shadow-[#25D366]/30 transition-all hover:scale-105 active:scale-98 font-display w-full sm:w-auto">
+                <img src="assets/images/whatsapp_logo_transparent.png" alt="WhatsApp" class="w-7 h-7 object-contain" />
+                WhatsApp Empresas
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 relative order-2 lg:order-2">
+            <div class="absolute -top-6 -left-6 w-12 h-12 bg-blue-500/20 rounded-full blur-xl"></div>
+
+            <div
+              class="bg-gradient-to-br from-blue/200 to-blue-700/5 backdrop-blur-xl text-white rounded-3xl border border-white/20 relative p-6 sm:p-8 shadow-2xl">
+              <div class="absolute inset-0 rounded-3xl bg-gradient-to-br from-[#0B63FF]/10 via-transparent to-[#12D6EB]/5 pointer-events-none"></div>
+
+              <h2 class="text-xl sm:text-2xl font-bold font-display text-white leading-snug relative z-10">
+                Â¿Tienes dudas? <span class="text-[#12D6EB] font-light">DÃ©janos tus datos para</span> contactarte
+              </h2>
+
+              <form class="space-y-4 mt-6 relative z-10">
+
+                <div class="grid grid-cols-2 gap-4">
+                  <div class="space-y-2">
+                    <label class="block text-sm font-bold text-white uppercase tracking-wide">Nombre<span
+                        class="text-red-400">*</span></label>
+                    <input type="text"
+                      class="w-full bg-white/10 hover:bg-white/15 border border-white/30 focus:border-[#12D6EB] rounded-xl px-4 py-3.5 focus:outline-none transition text-white text-sm font-semibold placeholder:text-white/50"
+                      placeholder="Nombre" required />
+                  </div>
+                  <div class="space-y-2">
+                    <label class="block text-sm font-bold text-white uppercase tracking-wide">Apellido</label>
+                    <input type="text"
+                      class="w-full bg-white/10 hover:bg-white/15 border border-white/30 focus:border-[#12D6EB] rounded-xl px-4 py-3.5 focus:outline-none transition text-white text-sm font-semibold placeholder:text-white/50"
+                      placeholder="Apellido" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="space-y-2">
+                    <label class="block text-sm font-bold text-white uppercase tracking-wide">Correo electrÃ³nico<span
+                        class="text-red-400">*</span></label>
+                    <input type="email"
+                      class="w-full bg-white/10 hover:bg-white/15 border border-white/30 focus:border-[#12D6EB] rounded-xl px-4 py-3.5 focus:outline-none transition text-white text-sm font-semibold placeholder:text-white/50"
+                      placeholder="ejemplo@correo.com" required />
+                  </div>
+                  <div class="space-y-2">
+                    <label class="block text-sm font-bold text-white uppercase tracking-wide">NÃºmero de telÃ©fono<span
+                        class="text-red-400">*</span></label>
+                    <div
+                      class="flex bg-white/10 border border-white/30 rounded-xl overflow-hidden focus-within:border-[#12D6EB] transition">
+                      <div
+                        class="flex items-center gap-1.5 bg-white/10 border-r border-white/20 px-4 py-3.5 text-white text-sm font-bold select-none cursor-pointer">
+                        <span>ðŸ‡µðŸ‡ª</span>
+                        <span>+51</span>
+                      </div>
+                      <input type="tel"
+                        class="w-full bg-transparent px-4 py-3.5 outline-none border-none text-white text-sm font-semibold focus:ring-0 placeholder:text-white/50"
+                        placeholder="987 654 321" required />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="space-y-2">
+                  <label class="block text-sm font-bold text-white uppercase tracking-wide">Â¿Por quÃ© medio deseas ser contactado?</label>
+                  <div class="relative">
+                    <select
+                      class="w-full bg-white/10 border border-white/30 rounded-xl px-4 py-3.5 appearance-none focus:outline-none focus:border-[#12D6EB] transition text-white text-sm font-semibold pr-10">
+                      <option class="bg-[#04142E] text-white" value="correo">Correo</option>
+                      <option class="bg-[#04142E] text-white" value="telefono">Llamada TelefÃ³nica</option>
+                      <option class="bg-[#04142E] text-white" value="whatsapp">WhatsApp</option>
+                    </select>
+                    <div class="absolute inset-y-0 right-0 flex items-center pr-4 pointer-events-none text-white/70">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="space-y-2">
+                  <label class="block text-sm font-bold text-white uppercase tracking-wide">Deja aquÃ­ tu duda o comentario</label>
+                  <textarea rows="3"
+                    class="w-full bg-white/10 hover:bg-white/15 border border-white/30 rounded-xl px-4 py-3.5 focus:outline-none focus:border-[#12D6EB] transition text-white text-sm font-semibold resize-none placeholder:text-white/50"
+                    placeholder="Escribe tu mensaje..."></textarea>
+                </div>
+
+                <div class="pt-2 text-center">
+                  <button type="submit"
+                    class="bg-gradient-to-r from-altok-brand to-altok-cyan hover:from-altok-light hover:to-altok-brand text-white font-bold py-3.5 px-12 rounded-2xl text-sm uppercase tracking-wider transition-all duration-300 shadow-md font-display inline-block active:scale-95 border-none cursor-pointer">
+                    Enviar
+                  </button>
+                </div>
+
+              </form>
+            </div>
+
+
+          </div>
+
+        </div>
+
+        <!-- Listado de Bancos Disponibles para Cuentas de Empresas -->
+        <div *ngIf="!isPersonas() && !isPromociones()" class="mt-12 animate-fade-in">
+          <div
+            class="bg-white/5 backdrop-blur-md rounded-2xl border border-white/10 py-3.5 px-6 lg:px-8 flex flex-col lg:flex-row items-center gap-4 lg:gap-3 justify-between">
+
+            <div class="flex-1 w-full lg:w-auto flex flex-col items-start gap-1">
+              <div
+                class="flex items-center gap-1.5 text-xs lg:text-[13px] font-extrabold text-white uppercase tracking-wider">
+                <svg class="w-3.5 h-2 rounded-sm shadow-sm" viewBox="0 0 3 2">
+                  <rect width="1" height="2" fill="#d91414" />
+                  <rect x="1" width="1" height="2" fill="#fff" />
+                  <rect x="2" width="1" height="2" fill="#d91414" />
+                </svg>
+                <span>Bancos PerÃº</span>
+              </div>
+              <div class="flex flex-wrap lg:flex-nowrap items-center justify-start gap-3 mt-0.5 w-full lg:w-auto">
+                <div
+                  class="flex items-center justify-center px-3.5 py-1.5 hover:scale-105 transition-all duration-300 h-11 sm:h-12 animate-fade-in shrink-0">
+                  <img src="assets/images/logo-bcp-new.svg" alt="BCP" class="h-6.5 sm:h-7 w-auto object-contain" />
+                </div>
+                <div
+                  class="flex items-center justify-center px-3.5 py-1.5 hover:scale-105 transition-all duration-300 h-11 sm:h-12 animate-fade-in shrink-0">
+                  <img src="assets/images/logo-interbank-new.svg" alt="Interbank" class="h-6.5 sm:h-7 w-auto object-contain" />
+                </div>
+                <div
+                  class="flex items-center justify-center px-3.5 py-1.5 hover:scale-105 transition-all duration-300 h-11 sm:h-12 animate-fade-in shrink-0">
+                  <img src="assets/images/logo-bbva-new.svg" alt="BBVA" class="h-6.5 sm:h-7 w-auto object-contain" />
+                </div>
+              </div>
+            </div>
+
+            <div class="hidden lg:block w-px h-10 bg-white/20 self-center mx-1"></div>
+
+            <div class="flex flex-col items-center justify-center shrink-0 px-4 min-w-[130px]">
+              <span
+                class="text-[10px] sm:text-[11px] lg:text-xs font-black text-white uppercase tracking-wider block mb-1.5 leading-none whitespace-nowrap">Transferencia
+                en <span class="text-[#12D6EB]">tan solo</span></span>
+              <div class="relative w-14 h-14 lg:w-16 lg:h-16 flex items-center justify-center shrink-0">
+                <svg class="w-full h-full overflow-visible" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="clockArrowGradE" x1="0%" y1="100%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#12D6EB" stop-opacity="0.1" />
+                      <stop offset="60%" stop-color="#0B63FF" stop-opacity="0.85" />
+                      <stop offset="100%" stop-color="#ffffff" stop-opacity="1" />
+                    </linearGradient>
+                    <filter id="glowE" x="-20%" y="-20%" width="140%" height="140%">
+                      <feGaussianBlur stdDeviation="1.5" result="blur" />
+                      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                    </filter>
+                  </defs>
+                  <g stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.25">
+                    <line x1="50" y1="22" x2="50" y2="25" />
+                    <line x1="50" y1="22" x2="50" y2="25" transform="rotate(30 50 50)" />
+                    <line x1="50" y1="22" x2="50" y2="25" transform="rotate(60 50 50)" />
+                    <line x1="50" y1="22" x2="50" y2="25" transform="rotate(90 50 50)" />
+                    <line x1="50" y1="22" x2="50" y2="25" transform="rotate(120 50 50)" />
+                    <line x1="50" y1="22" x2="50" y2="25" transform="rotate(150 50 50)" />
+                    <line x1="50" y1="22" x2="50" y2="25" transform="rotate(180 50 50)" />
+                    <line x1="50" y1="22" x2="50" y2="25" transform="rotate(210 50 50)" />
+                    <line x1="50" y1="22" x2="50" y2="25" transform="rotate(240 50 50)" />
+                    <line x1="50" y1="22" x2="50" y2="25" transform="rotate(270 50 50)" />
+                    <line x1="50" y1="22" x2="50" y2="25" transform="rotate(300 50 50)" />
+                    <line x1="50" y1="22" x2="50" y2="25" transform="rotate(330 50 50)" />
+                  </g>
+                  <g class="clock-arrow-group" filter="url(#glowE)">
+                    <path d="M 33.9 84.4 A 38 38 0 0 1 50 12" fill="none" stroke="url(#clockArrowGradE)" stroke-width="6.5" stroke-linecap="round" />
+                    <path d="M 43,2.5 L 57,12 L 43,21.5 Z" fill="#ffffff" stroke="#0B63FF" stroke-width="1.5" stroke-linejoin="round" />
+                  </g>
+                  <g>
+                    <text x="50" y="61.5" font-family="'Outfit', 'Inter', sans-serif" font-size="31" font-weight="900"
+                      font-style="italic" fill="none" stroke="rgba(0,0,0,0.3)" stroke-width="5" stroke-linejoin="round"
+                      text-anchor="middle">
+                      20<tspan font-size="13" font-weight="900" font-style="italic" dx="1.5" dy="-5">min</tspan>
+                    </text>
+                    <text x="50" y="61.5" font-family="'Outfit', 'Inter', sans-serif" font-size="31" font-weight="900"
+                      font-style="italic" fill="#ffffff" text-anchor="middle">
+                      20<tspan font-size="13" font-weight="900" font-style="italic" dx="1.5" dy="-5">min</tspan>
+                    </text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+
+            <div class="hidden lg:block w-px h-10 bg-white/20 self-center mx-1"></div>
+
+            <div class="flex-1 w-full lg:w-auto flex flex-col items-start lg:items-end gap-1">
+              <div
+                class="flex items-center gap-1.5 text-xs lg:text-[13px] font-extrabold text-white uppercase tracking-wider">
+                <svg class="w-4 h-2.5 rounded-sm shadow-sm" viewBox="0 0 3 2">
+                  <rect width="3" height="0.66" fill="#F42A2A" />
+                  <rect y="0.66" width="3" height="0.68" fill="#F4E42A" />
+                  <rect y="1.34" width="3" height="0.66" fill="#0E8A1E" />
+                </svg>
+                <span>Bancos Bolivia</span>
+              </div>
+              <div
+                class="flex flex-wrap lg:flex-nowrap items-center justify-start lg:justify-end gap-3 mt-0.5 w-full lg:w-auto">
+                <div
+                  class="flex items-center justify-center px-3.5 py-1.5 hover:scale-105 transition-all duration-300 h-11 sm:h-12 animate-fade-in shrink-0 rounded-xl bg-gradient-to-r from-white/90 to-white/70 backdrop-blur-sm shadow-sm">
+                  <img src="assets/images/logo-union-new.svg" alt="Banco UniÃ³n" class="h-8.5 sm:h-9 w-auto object-contain" />
+                </div>
+                <div
+                  class="flex items-center justify-center px-3.5 py-1.5 hover:scale-105 transition-all duration-300 h-11 sm:h-12 animate-fade-in shrink-0">
+                  <img src="assets/images/logo-bnb-new.svg" alt="BNB" class="h-8.5 sm:h-9 w-auto object-contain" />
+                </div>
+                <div
+                  class="flex items-center justify-center px-3.5 py-1.5 hover:scale-105 transition-all duration-300 h-11 sm:h-12 animate-fade-in shrink-0">
+                  <img src="assets/images/logo-mercantil-new.svg" alt="Mercantil Santa Cruz" class="h-8.5 sm:h-9 w-auto object-contain" />
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- SecciÃ³n de Promociones y Cupones Activos -->
+        <div *ngIf="isPromociones()" class="max-w-4xl mx-auto text-center space-y-8 animate-fade-in py-10"
+          id="promociones-top">
+          <h1
+            class="text-2xl sm:text-4xl lg:text-5xl xl:text-6xl font-extrabold tracking-tight leading-tight text-white font-display">
+            Cupones Cambia Altok
+          </h1>
+
+          <div class="relative w-full max-w-[320px] sm:w-80 h-52 mx-auto flex items-center justify-center">
+            <svg class="w-full h-full" viewBox="0 0 240 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+
+                <linearGradient id="ticketGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#00ffd9" />
+                  <stop offset="100%" stop-color="#00cbb0" />
+                </linearGradient>
+
+                <linearGradient id="skinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#fed7aa" />
+                  <stop offset="100%" stop-color="#fdbb2d" />
+                </linearGradient>
+
+                <linearGradient id="sleeveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#475569" />
+                  <stop offset="50%" stop-color="#64748b" />
+                  <stop offset="100%" stop-color="#334155" />
+                </linearGradient>
+
+                <linearGradient id="cashGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#34d399" />
+                  <stop offset="100%" stop-color="#059669" />
+                </linearGradient>
+              </defs>
+
+              <circle cx="120" cy="70" r="45" fill="#00ffd9" opacity="0.15" filter="blur(10px)" />
+
+              <g transform="translate(25, 20) rotate(-25) scale(0.65)">
+                <rect x="0" y="0" width="40" height="22" rx="2" fill="#047857" opacity="0.6" />
+                <rect x="2" y="-2" width="40" height="22" rx="2" fill="#10b981" stroke="#059669" stroke-width="0.8" />
+                <rect x="4" y="-4" width="40" height="22" rx="2" fill="url(#cashGrad)" stroke="#34d399"
+                  stroke-width="0.8" />
+
+                <rect x="20" y="-4" width="8" height="22" fill="#f8fafc" />
+              </g>
+
+              <g transform="translate(185, 30) rotate(15) scale(0.7)">
+                <rect x="0" y="0" width="40" height="22" rx="2" fill="#047857" opacity="0.6" />
+                <rect x="2" y="-2" width="40" height="22" rx="2" fill="#10b981" stroke="#059669" stroke-width="0.8" />
+                <rect x="4" y="-4" width="40" height="22" rx="2" fill="url(#cashGrad)" stroke="#34d399"
+                  stroke-width="0.8" />
+
+                <rect x="20" y="-4" width="8" height="22" fill="#f8fafc" />
+              </g>
+
+              <g transform="translate(35, 90) rotate(35) scale(0.6)">
+                <rect x="0" y="0" width="40" height="22" rx="2" fill="#047857" opacity="0.6" />
+                <rect x="2" y="-2" width="40" height="22" rx="2" fill="#10b981" stroke="#059669" stroke-width="0.8" />
+                <rect x="4" y="-4" width="40" height="22" rx="2" fill="url(#cashGrad)" stroke="#34d399"
+                  stroke-width="0.8" />
+
+                <rect x="20" y="-4" width="8" height="22" fill="#f8fafc" />
+              </g>
+
+              <g transform="translate(180, 85) rotate(-15) scale(0.65)">
+                <rect x="0" y="0" width="40" height="22" rx="2" fill="#047857" opacity="0.6" />
+                <rect x="2" y="-2" width="40" height="22" rx="2" fill="#10b981" stroke="#059669" stroke-width="0.8" />
+                <rect x="4" y="-4" width="40" height="22" rx="2" fill="url(#cashGrad)" stroke="#34d399"
+                  stroke-width="0.8" />
+
+                <rect x="20" y="-4" width="8" height="22" fill="#f8fafc" />
+              </g>
+
+              <g transform="translate(90, 105)">
+
+                <path d="M 0,35 C 10,22 45,22 55,35 L 45,0 C 35,-5 15,-5 5,0 Z" fill="url(#sleeveGrad)" stroke="#1e293b"
+                  stroke-width="1" />
+
+                <path d="M 12,32 L 15,2" stroke="#64748b" stroke-width="0.8" opacity="0.3" />
+                <path d="M 27,34 L 27,0" stroke="#64748b" stroke-width="0.8" opacity="0.3" />
+                <path d="M 42,32 L 39,2" stroke="#64748b" stroke-width="0.8" opacity="0.3" />
+                <path d="M 7,10 L 47,10" stroke="#64748b" stroke-width="0.8" opacity="0.3" />
+                <path d="M 5,20 L 50,20" stroke="#64748b" stroke-width="0.8" opacity="0.3" />
+
+                <path d="M 5,0 C 15,-4 35,-4 45,0 C 47,2 47,5 45,7 C 35,3 15,3 5,7 C 3,5 3,2 5,0 Z" fill="#ffffff"
+                  stroke="#cbd5e1" stroke-width="0.5" />
+              </g>
+
+              <path d="M 98,103 C 98,85 105,75 125,75 C 145,75 150,90 140,105 Z" fill="url(#skinGrad)" />
+
+              <g transform="translate(60, 40) rotate(5)">
+
+                <rect x="4" y="4" width="115" height="46" rx="6" fill="#001c20" opacity="0.4" />
+
+                <rect x="0" y="0" width="115" height="46" rx="6" fill="url(#ticketGrad)" stroke="#00cbb0"
+                  stroke-width="1.5" />
+
+                <circle cx="0" cy="23" r="7" fill="#003c42" stroke="#00cbb0" stroke-width="1.5" />
+                <circle cx="115" cy="23" r="7" fill="#003c42" stroke="#00cbb0" stroke-width="1.5" />
+
+                <line x1="25" y1="5" x2="25" y2="41" stroke="#003c42" stroke-width="1" stroke-dasharray="3 2" />
+
+                <text x="12" y="27" font-family="Outfit" font-size="12" font-weight="900" fill="#04142E"
+                  text-anchor="middle" transform="rotate(-90 12 25)">%</text>
+
+                <text x="70" y="22" font-family="Outfit" font-size="14" font-weight="900" fill="#04142E"
+                  text-anchor="middle" letter-spacing="-0.3">CupÃ³n</text>
+                <text x="70" y="35" font-family="Inter" font-size="7" font-weight="700" fill="#04142E"
+                  text-anchor="middle" letter-spacing="1">CambiaAltok.com</text>
+              </g>
+
+              <path d="M 94,82 C 96,70 106,66 112,74 C 114,78 110,85 102,86 Z" fill="url(#skinGrad)" stroke="#d97706"
+                stroke-width="0.5" />
+
+              <path d="M 125,75 C 132,64 140,68 135,78 C 132,83 126,82 125,75 Z" fill="url(#skinGrad)" stroke="#d97706"
+                stroke-width="0.5" />
+
+              <path d="M 132,77 C 140,68 147,72 142,82 C 138,87 133,85 132,77 Z" fill="url(#skinGrad)" stroke="#d97706"
+                stroke-width="0.5" />
+
+              <path d="M 136,82 C 144,74 149,78 145,87 C 141,91 137,89 136,82 Z" fill="url(#skinGrad)" stroke="#d97706"
+                stroke-width="0.5" />
+            </svg>
+          </div>
+
+          <p class="text-sm sm:text-base text-white/80 max-w-2xl mx-auto font-light leading-relaxed">
+            Cada sol cuenta y queremos que ahorres aÃºn mÃ¡s. Por eso, hemos creado estos <strong>cupones Cambia
+              Altok</strong>, especialmente pensados para ti. <span class="text-[#12D6EB] font-semibold">AplÃ­calos y
+              cambia tus bolivianos y soles con un mejor precio.</span>
+          </p>
+        </div>
+
+      </div>
+
+    </header>
+
+    <!-- Listado de Bancos Disponibles para Cuentas Personales -->
+    <section *ngIf="!isAyuda() && !isContacto() && isPersonas()"
+      class="relative z-20 -mt-24 sm:-mt-32 lg:-mt-52 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+
+      <div
+        class="bg-white rounded-2xl shadow-xl border border-slate-100 py-3.5 px-6 lg:px-8 flex flex-col lg:flex-row items-center gap-4 lg:gap-3 justify-between relative z-20">
+
+        <div class="flex-1 w-full lg:w-auto flex flex-col items-start gap-1">
+          <div
+            class="flex items-center gap-1.5 text-xs lg:text-[13px] font-extrabold text-[#0A2A5C] uppercase tracking-wider">
+            <svg class="w-3.5 h-2 rounded-sm shadow-sm" viewBox="0 0 3 2">
+              <rect width="1" height="2" fill="#d91414" />
+              <rect x="1" width="1" height="2" fill="#fff" />
+              <rect x="2" width="1" height="2" fill="#d91414" />
+            </svg>
+            <span>Bancos PerÃº</span>
+          </div>
+          <div class="flex flex-wrap lg:flex-nowrap items-center justify-start gap-3 mt-0.5 w-full lg:w-auto">
+            <div
+              class="flex items-center justify-center px-3.5 py-1.5 hover:scale-105 transition-all duration-300 h-11 sm:h-12 animate-fade-in shrink-0">
+              <img src="assets/images/logo-bcp-new.svg" alt="BCP" class="h-6.5 sm:h-7 w-auto object-contain" />
+            </div>
+            <div
+              class="flex items-center justify-center px-3.5 py-1.5 hover:scale-105 transition-all duration-300 h-11 sm:h-12 animate-fade-in shrink-0">
+              <img src="assets/images/logo-interbank-new.svg" alt="Interbank" class="h-6.5 sm:h-7 w-auto object-contain" />
+            </div>
+            <div
+              class="flex items-center justify-center px-3.5 py-1.5 hover:scale-105 transition-all duration-300 h-11 sm:h-12 animate-fade-in shrink-0">
+              <img src="assets/images/logo-bbva-new.svg" alt="BBVA" class="h-6.5 sm:h-7 w-auto object-contain" />
+            </div>
+          </div>
+        </div>
+
+        <div class="hidden lg:block w-px h-10 bg-slate-200/60 self-center mx-1"></div>
+
+        <div class="flex flex-col items-center justify-center shrink-0 px-4 min-w-[130px]">
+
+          <span
+            class="text-[10px] sm:text-[11px] lg:text-xs font-black text-[#04142E] uppercase tracking-wider block mb-1.5 leading-none whitespace-nowrap">Transferencia
+            en <span class="text-[#0B63FF]">tan solo</span></span>
+
+          <div class="relative w-14 h-14 lg:w-16 lg:h-16 flex items-center justify-center shrink-0">
+            <svg class="w-full h-full overflow-visible" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="clockArrowGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#12D6EB" stop-opacity="0.1" />
+                  <stop offset="60%" stop-color="#0B63FF" stop-opacity="0.85" />
+                  <stop offset="100%" stop-color="#04142E" stop-opacity="1" />
+                </linearGradient>
+                <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="1.5" result="blur" />
+                  <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                </filter>
+              </defs>
+
+              <g stroke="#04142E" stroke-width="2.5" stroke-linecap="round" opacity="0.25">
+                <line x1="50" y1="22" x2="50" y2="25" />
+                <line x1="50" y1="22" x2="50" y2="25" transform="rotate(30 50 50)" />
+                <line x1="50" y1="22" x2="50" y2="25" transform="rotate(60 50 50)" />
+                <line x1="50" y1="22" x2="50" y2="25" transform="rotate(90 50 50)" />
+                <line x1="50" y1="22" x2="50" y2="25" transform="rotate(120 50 50)" />
+                <line x1="50" y1="22" x2="50" y2="25" transform="rotate(150 50 50)" />
+                <line x1="50" y1="22" x2="50" y2="25" transform="rotate(180 50 50)" />
+                <line x1="50" y1="22" x2="50" y2="25" transform="rotate(210 50 50)" />
+                <line x1="50" y1="22" x2="50" y2="25" transform="rotate(240 50 50)" />
+                <line x1="50" y1="22" x2="50" y2="25" transform="rotate(270 50 50)" />
+                <line x1="50" y1="22" x2="50" y2="25" transform="rotate(300 50 50)" />
+                <line x1="50" y1="22" x2="50" y2="25" transform="rotate(330 50 50)" />
+              </g>
+
+              <g class="clock-arrow-group" filter="url(#glow)">
+                <path d="M 33.9 84.4 A 38 38 0 0 1 50 12" fill="none" stroke="url(#clockArrowGrad)" stroke-width="6.5"
+                  stroke-linecap="round" />
+                <path d="M 43,2.5 L 57,12 L 43,21.5 Z" fill="#04142E" stroke="#ffffff" stroke-width="1.5"
+                  stroke-linejoin="round" />
+              </g>
+
+              <g>
+                <text x="50" y="61.5" font-family="'Outfit', 'Inter', sans-serif" font-size="31" font-weight="900"
+                  font-style="italic" fill="none" stroke="#ffffff" stroke-width="5" stroke-linejoin="round"
+                  text-anchor="middle">
+                  20<tspan font-size="13" font-weight="900" font-style="italic" dx="1.5" dy="-5">min</tspan>
+                </text>
+                <text x="50" y="61.5" font-family="'Outfit', 'Inter', sans-serif" font-size="31" font-weight="900"
+                  font-style="italic" fill="#04142E" text-anchor="middle">
+                  20<tspan font-size="13" font-weight="900" font-style="italic" dx="1.5" dy="-5">min</tspan>
+                </text>
+              </g>
+            </svg>
+            <style>
+              @keyframes clock-sweep {
+                0% {
+                  transform: rotate(0deg);
+                }
+
+                100% {
+                  transform: rotate(360deg);
+                }
+              }
+
+              .clock-arrow-group {
+                transform-origin: 50px 50px;
+                animation: clock-sweep 15s linear infinite;
+              }
+            </style>
+          </div>
+        </div>
+
+        <div class="hidden lg:block w-px h-10 bg-slate-200/60 self-center mx-1"></div>
+
+        <div class="flex-1 w-full lg:w-auto flex flex-col items-start lg:items-end gap-1">
+          <div
+            class="flex items-center gap-1.5 text-xs lg:text-[13px] font-extrabold text-[#0A2A5C] uppercase tracking-wider">
+            <svg class="w-4 h-2.5 rounded-sm shadow-sm" viewBox="0 0 3 2">
+              <rect width="3" height="0.66" fill="#F42A2A" />
+              <rect y="0.66" width="3" height="0.68" fill="#F4E42A" />
+              <rect y="1.34" width="3" height="0.66" fill="#0E8A1E" />
+            </svg>
+            <span>Bancos Bolivia</span>
+          </div>
+          <div
+            class="flex flex-wrap lg:flex-nowrap items-center justify-start lg:justify-end gap-3 mt-0.5 w-full lg:w-auto">
+            <div
+              class="flex items-center justify-center px-3.5 py-1.5 hover:scale-105 transition-all duration-300 h-11 sm:h-12 animate-fade-in shrink-0">
+              <img src="assets/images/logo-union-new.svg" alt="Banco UniÃ³n" class="h-8.5 sm:h-9 w-auto object-contain" />
+            </div>
+            <div
+              class="flex items-center justify-center px-3.5 py-1.5 hover:scale-105 transition-all duration-300 h-11 sm:h-12 animate-fade-in shrink-0">
+              <img src="assets/images/logo-bnb-new.svg" alt="BNB" class="h-8.5 sm:h-9 w-auto object-contain" />
+            </div>
+            <div
+              class="flex items-center justify-center px-3.5 py-1.5 hover:scale-105 transition-all duration-300 h-11 sm:h-12 animate-fade-in shrink-0">
+              <img src="assets/images/logo-mercantil-new.svg" alt="Mercantil Santa Cruz" class="h-8.5 sm:h-9 w-auto object-contain" />
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div
+        class="relative rounded-3xl overflow-hidden shadow-2xl border border-white/10 select-none transition-all duration-500">
+
+        <div class="flex w-[200%] transition-transform duration-500 ease-out"
+          [style.transform]="'translateX(-' + (activePromotionIndex() * 50) + '%)'">
+
+          <div
+            class="w-1/2 shrink-0 bg-gradient-to-r from-[#1E0B36] via-[#0F0526] to-[#040C1A] text-white py-3 px-6 md:py-3 md:px-8 flex flex-col md:flex-row items-center justify-between gap-4 md:gap-6 relative min-h-[110px]">
+
+            <div
+              class="absolute -right-10 -top-10 w-48 h-48 bg-purple-500/25 rounded-full blur-3xl pointer-events-none">
+            </div>
+            <div
+              class="absolute -left-10 -bottom-10 w-48 h-48 bg-pink-500/10 rounded-full blur-3xl pointer-events-none">
+            </div>
+
+            <div
+              class="flex-1 flex flex-col md:flex-row md:items-center justify-between gap-4 md:gap-6 relative z-10 text-center md:text-left w-full">
+              <div class="space-y-1 md:max-w-[70%]">
+                <h3 class="text-lg md:text-xl font-extrabold font-display leading-tight">
+                  Â¡Refiere y Gana <span
+                    class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-300">S/. 15 en
+                    Efectivo</span>!
+                </h3>
+                <p class="text-xs md:text-[13px] text-slate-300 font-light leading-relaxed">
+                  Comparte tu cÃ³digo de referido. Cuando tu amigo haga su primer cambio, tÃº recibes S/. 15 de regalo y
+                  Ã©l obtiene una cotizaciÃ³n preferencial en su operaciÃ³n. Â¡Todos ganan!
+                </p>
+              </div>
+              <div class="shrink-0 flex justify-center md:justify-start">
+                <button
+                  class="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-400 hover:to-pink-400 text-white font-black px-6 py-2.5 rounded-xl text-xs uppercase tracking-wider transition duration-300 active:scale-95 shadow-lg shadow-purple-500/20 border-none cursor-pointer whitespace-nowrap">
+                  Compartir CÃ³digo
+                </button>
+              </div>
+            </div>
+
+            <div class="relative w-24 h-24 shrink-0 z-10 flex items-center justify-center">
+              <img src="assets/images/mascota.png" alt="Mascota Altok PromociÃ³n"
+                class="w-16 md:w-18 h-auto object-contain z-10 drop-shadow-[0_8px_16px_rgba(168,85,247,0.3)]" />
+
+              <span class="absolute text-lg -top-1 -left-1 animate-float-slow">ðŸŽ</span>
+              <span class="absolute text-lg top-6 -right-2 animate-float-fast">ðŸ’µ</span>
+              <span class="absolute text-base bottom-1 -left-3 animate-float-slow delay-75">ðŸª™</span>
+              <span class="absolute text-sm -top-3 right-4 animate-float-fast">âœ¨</span>
+              <span class="absolute text-sm bottom-3 -right-1 animate-float-slow delay-100">âš¡</span>
+              <span class="absolute text-lg top-16 -left-4 animate-float-fast delay-150">ðŸŽ‰</span>
+            </div>
+          </div>
+
+          <div
+            class="w-1/2 shrink-0 bg-gradient-to-r from-[#041D34] via-[#021323] to-[#040C1A] text-white py-3 px-6 md:py-3 md:px-8 flex flex-col md:flex-row items-center justify-between gap-4 md:gap-6 relative min-h-[110px]">
+
+            <div class="absolute -right-10 -top-10 w-48 h-48 bg-cyan-500/20 rounded-full blur-3xl pointer-events-none">
+            </div>
+            <div
+              class="absolute -left-10 -bottom-10 w-48 h-48 bg-blue-500/10 rounded-full blur-3xl pointer-events-none">
+            </div>
+
+            <div
+              class="flex-1 flex flex-col md:flex-row md:items-center justify-between gap-4 md:gap-6 relative z-10 text-center md:text-left w-full">
+              <div class="space-y-1 md:max-w-[70%]">
+                <h3 class="text-lg md:text-xl font-extrabold font-display leading-tight">
+                  Â¡Tasa Preferencial en tu <span
+                    class="text-transparent bg-clip-text bg-gradient-to-r from-[#21F0D2] to-[#12D6EB]">Primer
+                    Cambio</span>!
+                </h3>
+                <p class="text-xs md:text-[13px] text-slate-300 font-light leading-relaxed">
+                  Haz tu primer cambio usando el cupÃ³n <strong
+                    class="text-white bg-cyan-500/30 px-2 py-0.5 rounded border border-cyan-400/20">ALTOK100</strong> y
+                  accede automÃ¡ticamente al tipo de cambio preferencial. Â¡Cotiza ya!
+                </p>
+              </div>
+              <div class="shrink-0 flex justify-center md:justify-start">
+                <button
+                  class="bg-gradient-to-r from-[#21F0D2] to-[#12D6EB] hover:from-cyan-400 hover:to-cyan-300 text-[#04142E] font-black px-6 py-2.5 rounded-xl text-xs uppercase tracking-wider transition duration-300 active:scale-95 shadow-lg shadow-cyan-500/20 border-none cursor-pointer whitespace-nowrap">
+                  Cambiar Ahora
+                </button>
+              </div>
+            </div>
+
+            <div class="relative w-24 h-24 shrink-0 z-10 flex items-center justify-center">
+              <img src="assets/images/altok-logo.png" alt="Logo Altok PromociÃ³n"
+                class="w-16 md:w-18 h-auto object-contain z-10 drop-shadow-[0_8px_16px_rgba(6,182,212,0.3)] rounded-lg" />
+
+              <span class="absolute text-lg -top-1 right-1 animate-float-slow">ðŸª™</span>
+              <span class="absolute text-base top-8 -left-2 animate-float-fast">âœ¨</span>
+              <span class="absolute text-lg bottom-0 right-1 animate-float-slow delay-75">ðŸª™</span>
+              <span class="absolute text-sm -top-3 -left-3 animate-float-slow">ðŸŒŸ</span>
+              <span class="absolute text-sm top-16 -right-3 animate-float-fast delay-100">âš¡</span>
+              <span class="absolute text-base bottom-4 -left-4 animate-float-slow delay-150">ðŸ’Ž</span>
+              <span class="absolute text-sm -top-0 right-10 animate-float-fast delay-200">ðŸ‘‘</span>
+            </div>
+          </div>
+        </div>
+        <div class="absolute bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-1.5 z-20">
+          <button (click)="activePromotionIndex.set(0)"
+            [class]="activePromotionIndex() === 0 ? 'w-5 bg-purple-400' : 'w-1.5 bg-white/40'"
+            class="h-1.5 rounded-full transition-all duration-300 border-none cursor-pointer">
+          </button>
+          <button (click)="activePromotionIndex.set(1)"
+            [class]="activePromotionIndex() === 1 ? 'w-5 bg-cyan-400' : 'w-1.5 bg-white/40'"
+            class="h-1.5 rounded-full transition-all duration-300 border-none cursor-pointer">
+          </button>
+        </div>
+
+      </div>
+
+    </section>
+
+    <div *ngIf="isPersonas() && !isPromociones() && !isAyuda() && !isContacto()">
+      <!-- SecciÃ³n Informativa: QuÃ© es Cambia Altok y Instrucciones de Uso -->
+      <section
+        class="py-16 sm:py-20 bg-gradient-to-b from-slate-50/50 to-white mt-8 sm:mt-12 lg:mt-16 border-t border-slate-100 relative overflow-hidden">
+
+        <div
+          class="absolute top-0 left-0 w-[400px] h-[400px] bg-blue-500/5 rounded-full blur-3xl -ml-60 -mt-60 pointer-events-none z-0">
+        </div>
+        <div
+          class="absolute bottom-0 right-0 w-[500px] h-[500px] bg-cyan-500/5 rounded-full blur-3xl -mr-80 -mb-80 pointer-events-none z-0">
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+          <div class="max-w-6xl mx-auto mb-16 sm:mb-24 px-4 sm:px-6 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+
+              <div class="lg:col-span-5 flex justify-center relative">
+                <div class="relative w-80 h-80 sm:w-96 sm:h-96 flex items-center justify-center">
+
+                  <div
+                    class="absolute inset-0 bg-gradient-to-tr from-altok-brand/12 to-altok-cyan/8 rounded-full animate-pulse-slow">
+                  </div>
+                  <div
+                    class="absolute inset-14 bg-white rounded-full shadow-xl border border-slate-100/50 flex items-center justify-center">
+
+                    <img src="assets/images/mascota.png" alt="Cambia Altok"
+                      class="w-48 sm:w-56 h-auto object-contain drop-shadow-[0_12px_24px_rgba(11,99,255,0.18)] animate-float" />
+                  </div>
+
+                  <div
+                    class="absolute top-10 -right-6 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-xl border border-slate-100/80 flex items-center gap-2.5 animate-float-sway z-20">
+                    <div
+                      class="w-9 h-9 rounded-full bg-emerald-500/10 flex items-center justify-center text-emerald-600 text-sm font-bold">
+                      âœ“</div>
+                    <div class="flex flex-col">
+                      <span class="text-xs font-extrabold text-slate-800 leading-tight">Seguridad SBS</span>
+                      <span class="text-[9px] text-slate-500 font-medium">Reg. SBS: 00335-2017</span>
+                    </div>
+                  </div>
+                  <div
+                    class="absolute bottom-10 -left-6 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-xl border border-slate-100/80 flex items-center gap-2.5 animate-float-sway [animation-delay:1.5s] z-20">
+                    <div
+                      class="w-9 h-9 rounded-full bg-altok-brand/10 flex items-center justify-center text-altok-brand text-sm">
+                      âš¡</div>
+                    <div class="flex flex-col">
+                      <span class="text-xs font-extrabold text-slate-800 leading-tight">20 Minutos</span>
+                      <span class="text-[9px] text-slate-500 font-medium">LiquidaciÃ³n express</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="lg:col-span-7 space-y-6 sm:space-y-8 text-left">
+                <div class="space-y-3">
+                  <span class="text-sm uppercase tracking-widest font-black text-altok-brand">SOBRE NOSOTROS</span>
+                  <h2
+                    class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#04142E] font-display tracking-tight leading-tight">
+                    Â¿QuÃ© es <span
+                      class="text-transparent bg-clip-text bg-gradient-to-r from-altok-brand to-altok-cyan">Cambia
+                      Altok</span>?
+                  </h2>
+                </div>
+
+                <p class="text-slate-800 font-semibold text-lg sm:text-xl lg:text-2xl leading-relaxed">
+                  Cambia Altok es la primera casa de cambio online en PerÃº para cambiar bolivianos y soles de forma
+                  rÃ¡pida, segura y conveniente.
+                </p>
+
+                <p class="text-slate-600 font-light leading-relaxed text-base sm:text-lg">
+                  Con un enfoque centrado en ofrecer el mejor tipo de cambio por boliviano hoy, transacciones cada vez
+                  mÃ¡s rÃ¡pidas y la atenciÃ³n mÃ¡s personalizada del mercado, nos mantenemos como la plataforma digital
+                  preferida por miles de peruanos y empresas.
+                </p>
+
+
+              </div>
+
+            </div>
+          </div>
+
+          <div id="como-funciona" class="space-y-12 sm:space-y-16 scroll-mt-24">
+
+            <div class="text-center space-y-3">
+              <h2 class="text-3xl sm:text-5xl font-black text-[#04142E] font-display tracking-tight leading-tight">
+                Â¿CÃ³mo usar <span
+                  class="text-transparent bg-clip-text bg-gradient-to-r from-altok-brand to-altok-cyan">Cambia
+                  Altok</span>?
+              </h2>
+              <p class="text-slate-500 font-light max-w-lg mx-auto text-sm sm:text-base leading-relaxed">
+                Realiza tu cambio de soles y bolivianos en solo tres pasos desde cualquier dispositivo, de forma segura
+                y sin complicaciones.
+              </p>
+              <div class="w-20 h-1.5 bg-gradient-to-r from-altok-brand to-altok-cyan mx-auto rounded-full mt-4"></div>
+            </div>
+
+            <div class="relative max-w-6xl mx-auto pt-8">
+
+              <svg class="absolute inset-x-0 top-0 w-full h-[280px] hidden md:block pointer-events-none z-0"
+                viewBox="0 0 1000 280" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M 166.6,88 L 500,192 L 833.3,88" stroke="#0B63FF" stroke-width="2.5" stroke-dasharray="8 6"
+                  stroke-linecap="round" opacity="0.25" vector-effect="non-scaling-stroke" />
+              </svg>
+
+              <div
+                class="absolute left-1/2 top-22 bottom-44 w-0.5 -translate-x-1/2 border-l-2 border-dashed border-slate-200 block md:hidden z-0">
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-16 md:gap-10 relative z-10">
+
+                <div
+                  class="flex flex-col items-center text-center justify-start gap-5 h-auto md:h-[280px] relative group">
+
+                  <div
+                    class="w-44 h-44 rounded-full bg-white border border-slate-100/80 flex items-center justify-center relative shadow-lg shadow-slate-100/70 group-hover:shadow-xl group-hover:scale-105 group-hover:border-altok-brand/20 transition-all duration-300 z-10 shrink-0">
+
+                    <span
+                      class="absolute -top-1 -left-1 w-10 h-10 rounded-full bg-[#0b63ff] text-white flex items-center justify-center font-bold text-base border-2 border-white shadow-sm font-display select-none">1</span>
+
+                    <svg class="w-36 h-36" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+                      <circle cx="50" cy="50" r="40" fill="url(#gradStep1)" opacity="0.06" />
+
+                      <rect x="32" y="16" width="36" height="68" rx="6" fill="#04142E" stroke="#0B63FF"
+                        stroke-width="3" />
+
+                      <rect x="37" y="22" width="26" height="12" rx="2" fill="#0B63FF" fill-opacity="0.25"
+                        stroke="#12D6EB" stroke-width="2" />
+
+                      <text x="59" y="31" font-family="Outfit" font-size="10" font-weight="950" fill="#12D6EB"
+                        text-anchor="end">1,487</text>
+
+                      <rect x="37" y="38" width="6" height="6" rx="1.5" fill="#12D6EB" opacity="0.9" />
+                      <rect x="47" y="38" width="6" height="6" rx="1.5" fill="#12D6EB" opacity="0.9" />
+                      <rect x="57" y="38" width="6" height="6" rx="1.5" fill="#0B63FF" />
+                      <rect x="37" y="48" width="6" height="6" rx="1.5" fill="#ffffff" opacity="0.25" />
+                      <rect x="47" y="48" width="6" height="6" rx="1.5" fill="#ffffff" opacity="0.25" />
+                      <rect x="57" y="48" width="6" height="6" rx="1.5" fill="#ffffff" opacity="0.25" />
+                      <rect x="37" y="58" width="6" height="6" rx="1.5" fill="#ffffff" opacity="0.25" />
+                      <rect x="47" y="58" width="6" height="6" rx="1.5" fill="#ffffff" opacity="0.25" />
+                      <rect x="57" y="58" width="6" height="6" rx="1.5" fill="#ffffff" opacity="0.25" />
+                      <rect x="37" y="68" width="6" height="6" rx="1.5" fill="#ffffff" opacity="0.25" />
+                      <rect x="47" y="68" width="16" height="6" rx="1.5" fill="#12D6EB" />
+
+                      <circle cx="22" cy="30" r="13" fill="#04142E" stroke="#12D6EB" stroke-width="2.5" />
+                      <text x="22" y="34" font-family="Outfit" font-size="10" font-weight="950" fill="#12D6EB"
+                        text-anchor="middle">S/.</text>
+                      <circle cx="78" cy="68" r="13" fill="#04142E" stroke="#0B63FF" stroke-width="2.5" />
+                      <text x="78" y="73" font-family="Outfit" font-size="12" font-weight="950" fill="#12D6EB"
+                        text-anchor="middle">$</text>
+
+                      <defs>
+                        <linearGradient id="gradStep1" x1="0" y1="0" x2="100" y2="100">
+                          <stop offset="0%" stop-color="#0B63FF" />
+                          <stop offset="100%" stop-color="#12D6EB" />
+                        </linearGradient>
+                      </defs>
+                    </svg>
+                  </div>
+
+                  <div class="space-y-2">
+                    <h3
+                      class="font-extrabold text-[#04142E] font-display text-2xl group-hover:text-altok-brand transition duration-200">
+                      Cotiza</h3>
+                    <p class="text-sm sm:text-base text-slate-500 leading-relaxed font-light max-w-[260px] mx-auto">
+                      Usa nuestra calculadora para saber cuÃ¡nto valdrÃ¡ tu dinero al cambiarlo.
+                    </p>
+                  </div>
+                </div>
+
+                <div
+                  class="flex flex-col md:flex-col-reverse items-center text-center justify-start gap-5 h-auto md:h-[280px] relative group">
+
+                  <div
+                    class="w-44 h-44 rounded-full bg-white border border-slate-100/80 flex items-center justify-center relative shadow-lg shadow-slate-100/70 group-hover:shadow-xl group-hover:scale-105 group-hover:border-altok-brand/20 transition-all duration-300 z-10 shrink-0">
+
+                    <span
+                      class="absolute -top-1 -left-1 w-10 h-10 rounded-full bg-[#0b63ff] text-white flex items-center justify-center font-bold text-base border-2 border-white shadow-sm font-display select-none">2</span>
+
+                    <svg class="w-36 h-36" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="50" cy="50" r="40" fill="url(#gradStep1)" opacity="0.06" />
+
+                      <rect x="32" y="14" width="36" height="70" rx="7" fill="#04142E" stroke="#0B63FF"
+                        stroke-width="3" />
+
+                      <line x1="45" y1="19" x2="55" y2="19" stroke="#ffffff" stroke-width="2" stroke-linecap="round"
+                        opacity="0.4" />
+
+                      <circle cx="50" cy="44" r="13" fill="#12D6EB" fill-opacity="0.2" stroke="#12D6EB"
+                        stroke-width="2" />
+
+                      <path d="M45.5 44L48.5 47L54.5 41" stroke="#0B63FF" stroke-width="2.5" stroke-linecap="round"
+                        stroke-linejoin="round" />
+
+                      <path d="M22 30C24 22 28 18 34 18" stroke="#12D6EB" stroke-width="3" stroke-linecap="round"
+                        stroke-dasharray="3 2" />
+                      <path d="M76 68C76 76 72 80 66 80" stroke="#12D6EB" stroke-width="3" stroke-linecap="round"
+                        stroke-dasharray="3 2" />
+
+                      <g transform="translate(18, 56)">
+
+                        <path d="M0 0H26V22L21.5 20L17 22L12.5 20L8 22L3.5 20L0 22V0Z" fill="#12D6EB" stroke="#04142E"
+                          stroke-width="2" />
+
+                        <line x1="4" y1="5" x2="22" y2="5" stroke="#04142E" stroke-width="2" stroke-linecap="round" />
+                        <line x1="4" y1="10" x2="18" y2="10" stroke="#04142E" stroke-width="2" stroke-linecap="round" />
+
+                        <text x="13" y="16" font-family="Outfit" font-size="6" font-weight="950" fill="#04142E"
+                          text-anchor="middle">VCH</text>
+                      </g>
+                    </svg>
+                  </div>
+
+                  <div class="space-y-2">
+                    <h3
+                      class="font-extrabold text-[#04142E] font-display text-2xl group-hover:text-altok-brand transition duration-200">
+                      Transfiere</h3>
+                    <p class="text-sm sm:text-base text-slate-500 leading-relaxed font-light max-w-[260px] mx-auto">
+                      DeposÃ­tanos el dinero desde tu banco y guarda el voucher.
+                    </p>
+                  </div>
+                </div>
+
+                <div
+                  class="flex flex-col items-center text-center justify-start gap-5 h-auto md:h-[280px] relative group">
+                  <div
+                    class="w-44 h-44 rounded-full bg-white border border-slate-100/80 flex items-center justify-center relative shadow-lg shadow-slate-100/70 group-hover:shadow-xl group-hover:scale-105 group-hover:border-altok-brand/20 transition-all duration-300 z-10 shrink-0">
+
+                    <span
+                      class="absolute -top-1 -left-1 w-10 h-10 rounded-full bg-[#0b63ff] text-white flex items-center justify-center font-bold text-base border-2 border-white shadow-sm font-display select-none">3</span>
+
+                    <svg class="w-36 h-36" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+                      <circle cx="50" cy="50" r="38" fill="#12D6EB" fill-opacity="0.06" />
+
+                      <rect x="28" y="20" width="28" height="50" rx="3.5" fill="#0B63FF" stroke="#04142E"
+                        stroke-width="2" transform="rotate(-15 42 45)" />
+
+                      <rect x="33" y="22" width="28" height="50" rx="3.5" fill="#12D6EB" stroke="#04142E"
+                        stroke-width="2" transform="rotate(10 47 47)" />
+
+                      <rect x="36" y="25" width="28" height="50" rx="3.5" fill="#90CAF9" stroke="#04142E"
+                        stroke-width="2" />
+                      <circle cx="50" cy="50" r="9" fill="#04142E" stroke="#12D6EB" stroke-width="2" />
+                      <text x="50" y="54" font-family="Outfit" font-size="13" font-weight="950" fill="#12D6EB"
+                        text-anchor="middle">$</text>
+
+                      <path d="M14 40H22M12 46H20M15 52H22" stroke="#12D6EB" stroke-width="2.5"
+                        stroke-linecap="round" />
+
+                      <circle cx="78" cy="32" r="7" fill="#04142E" stroke="#12D6EB" stroke-width="2" />
+                      <circle cx="76" cy="62" r="6" fill="#04142E" stroke="#0B63FF" stroke-width="2" />
+                    </svg>
+                  </div>
+
+                  <div class="space-y-2">
+                    <h3
+                      class="font-extrabold text-[#04142E] font-display text-2xl group-hover:text-altok-brand transition duration-200">
+                      Recibe</h3>
+                    <p class="text-sm sm:text-base text-slate-500 leading-relaxed font-light max-w-[260px] mx-auto">
+                      Enviaremos tu cambio a cualquier banco en un estimado de 15 minutos (Aplican T&C).
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SecciÃ³n Oculta: Alertas de Tipo de Cambio (Deshabilitada temporalmente) -->
+      <!-- <section class="py-0 bg-[#061B3D] relative overflow-hidden">
+
+        <div class="absolute inset-0 pointer-events-none">
+          <div class="absolute top-[-80px] right-[-80px] w-[600px] h-[600px] bg-[#0B63FF]/15 rounded-full blur-[130px]">
+          </div>
+          <div
+            class="absolute bottom-[-80px] left-[-80px] w-[500px] h-[500px] bg-[#12D6EB]/10 rounded-full blur-[110px]">
+          </div>
+          <div class="absolute top-1/3 left-1/3 w-[400px] h-[400px] bg-[#0B63FF]/5 rounded-full blur-[90px]"></div>
+        </div>
+
+        <div class="absolute inset-0 pointer-events-none opacity-[0.04]"
+          style="background-image: linear-gradient(rgba(255,255,255,0.7) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.7) 1px, transparent 1px); background-size: 50px 50px;">
+        </div>
+
+        <div
+          class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#12D6EB]/40 to-transparent pointer-events-none">
+        </div>
+        <div
+          class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#0B63FF]/30 to-transparent pointer-events-none">
+        </div>
+
+        <div class="absolute top-10 left-[10%] w-1.5 h-1.5 bg-[#12D6EB] rounded-full opacity-60 animate-ping"
+          style="animation-duration:3s;"></div>
+        <div class="absolute top-28 right-[18%] w-1 h-1 bg-white rounded-full opacity-30 animate-ping"
+          style="animation-duration:4.5s; animation-delay:1s;"></div>
+        <div class="absolute bottom-20 left-[22%] w-1 h-1 bg-[#0B63FF] rounded-full opacity-50 animate-ping"
+          style="animation-duration:3.8s; animation-delay:0.6s;"></div>
+        <div class="absolute bottom-12 right-[28%] w-2 h-2 bg-[#12D6EB]/50 rounded-full opacity-40 animate-ping"
+          style="animation-duration:5.5s; animation-delay:2s;"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-24 relative z-10">
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+
+            <div class="lg:col-span-6 space-y-8">
+
+              <div class="space-y-4">
+                <h2
+                  class="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-extrabold font-display leading-tight text-white">
+                  Alertas de <span
+                    class="text-transparent bg-clip-text bg-gradient-to-r from-[#12D6EB] to-[#0B63FF]">Tipo de
+                    Cambio</span>
+                </h2>
+                <p class="text-slate-400 font-light leading-relaxed text-sm sm:text-base max-w-lg">
+                  En Cambia Altok, puedes programar alertas para que te notifiquemos cuando el tipo de cambio alcance el
+                  valor que deseas, ya sea para comprar o vender bolivianos. Â¡Recibe notificaciones en el momento justo
+                  y haz tus cambios de manera inteligente!
+                </p>
+              </div>
+
+              <div class="space-y-4">
+                <div class="flex items-center gap-2">
+                  <div class="w-4 h-px bg-[#12D6EB]/50"></div>
+                  <p class="text-[10px] uppercase font-bold tracking-widest text-[#12D6EB]">Descarga disponible</p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3">
+
+                  <a href="#"
+                    class="group bg-black/40 hover:bg-[#0B63FF]/20 border border-white/10 hover:border-[#12D6EB]/40 px-4 py-3 rounded-2xl flex items-center gap-3 transition-all duration-300 hover:shadow-lg hover:shadow-[#0B63FF]/10 shrink-0">
+                    <img src="assets/images/media__1782082562449.png" alt="Google Play Logo"
+                      class="w-6 h-6 object-contain shrink-0" />
+                    <div class="text-left leading-none">
+                      <p class="text-[9px] text-white/40 uppercase tracking-wider">GET IT ON</p>
+                      <p class="text-xs font-bold font-display text-white mt-0.5">Google Play</p>
+                    </div>
+                  </a>
+
+                  <a href="#"
+                    class="group bg-black/40 hover:bg-[#0B63FF]/20 border border-white/10 hover:border-[#12D6EB]/40 px-4 py-3 rounded-2xl flex items-center gap-3 transition-all duration-300 hover:shadow-lg hover:shadow-[#0B63FF]/10 shrink-0">
+                    <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="white">
+                      <path
+                        d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
+                    </svg>
+                    <div class="text-left leading-none">
+                      <p class="text-[9px] text-white/40 uppercase tracking-wider">Download on the</p>
+                      <p class="text-xs font-bold font-display text-white mt-0.5">App Store</p>
+                    </div>
+                  </a>
+
+                  <a href="#"
+                    class="group bg-black/40 hover:bg-[#0B63FF]/20 border border-white/10 hover:border-[#12D6EB]/40 px-4 py-3 rounded-2xl flex items-center gap-3 transition-all duration-300 hover:shadow-lg hover:shadow-[#0B63FF]/10 shrink-0">
+                    <img src="assets/images/media__1782082632128.png" alt="AppGallery Logo" class="w-6 h-6 object-contain shrink-0" />
+                    <div class="text-left leading-none">
+                      <p class="text-[9px] text-white/40 uppercase tracking-wider">EXPLORE IT ON</p>
+                      <p class="text-xs font-bold font-display text-white mt-0.5">AppGallery</p>
+                    </div>
+                  </a>
+
+                </div>
+
+              </div>
+
+            </div>
+
+            <div class="lg:col-span-6 flex justify-center items-center">
+
+              <div class="absolute w-80 h-80 bg-[#0B63FF]/20 rounded-full blur-3xl pointer-events-none"></div>
+
+              <div class="w-full max-w-[300px] sm:max-w-[400px] mx-auto relative group">
+
+                <div
+                  class="bg-white/5 backdrop-blur-xl border border-white/15 rounded-[32px] p-5 shadow-2xl shadow-[#0B63FF]/20 relative overflow-hidden transition-all duration-500 hover:shadow-[#12D6EB]/20 hover:border-white/25">
+
+                  <div
+                    class="absolute top-0 left-8 right-8 h-px bg-gradient-to-r from-transparent via-[#12D6EB]/60 to-transparent">
+                  </div>
+
+                  <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center gap-2">
+                      <div class="w-2 h-2 bg-[#12D6EB] rounded-full animate-pulse"></div>
+                    </div>
+                    <div class="flex gap-1.5 bg-white/5 border border-white/10 p-0.5 rounded-lg">
+                      <span
+                        class="text-[9px] text-slate-500 px-2 py-0.5 cursor-pointer hover:text-white transition-colors">Semana</span>
+                      <span
+                        class="text-[9px] bg-[#0B63FF]/40 text-white px-2 py-0.5 rounded-md border border-[#0B63FF]/30">Mes</span>
+                      <span
+                        class="text-[9px] text-slate-500 px-2 py-0.5 cursor-pointer hover:text-white transition-colors">AÃ±o</span>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-2 mb-4">
+                    <div class="bg-white/5 border border-white/5 rounded-xl p-2.5 text-center">
+                      <p class="text-[9px] text-slate-500 uppercase tracking-widest">Compra</p>
+                      <p class="text-base font-black text-[#12D6EB] font-display">3.402</p>
+                    </div>
+                    <div class="bg-white/5 border border-white/5 rounded-xl p-2.5 text-center">
+                      <p class="text-[9px] text-slate-500 uppercase tracking-widest">Venta</p>
+                      <p class="text-base font-black text-white font-display">3.428</p>
+                    </div>
+                  </div>
+
+                  <div class="relative h-32 mb-3">
+
+                    <div class="absolute inset-0 flex flex-col justify-between pointer-events-none">
+                      <div class="border-b border-white/5"></div>
+                      <div class="border-b border-white/5"></div>
+                      <div class="border-b border-white/5"></div>
+                      <div class="border-b border-white/5"></div>
+                    </div>
+
+                    <svg class="w-full h-full" viewBox="0 0 400 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <defs>
+                        <linearGradient id="appLineCompra" x1="0" y1="0" x2="400" y2="0" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="#12D6EB" />
+                          <stop offset="100%" stop-color="#0B63FF" />
+                        </linearGradient>
+                        <linearGradient id="appLineVenta" x1="0" y1="0" x2="400" y2="0" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="#0B63FF" />
+                          <stop offset="100%" stop-color="#a855f7" />
+                        </linearGradient>
+                        <linearGradient id="appAreaCompra" x1="0" y1="0" x2="0" y2="120" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="#12D6EB" stop-opacity="0.2" />
+                          <stop offset="100%" stop-color="#12D6EB" stop-opacity="0" />
+                        </linearGradient>
+                        <filter id="appGlow">
+                          <feGaussianBlur stdDeviation="2.5" result="coloredBlur" />
+                          <feMerge>
+                            <feMergeNode in="coloredBlur" />
+                            <feMergeNode in="SourceGraphic" />
+                          </feMerge>
+                        </filter>
+                      </defs>
+
+                      <path d="M 0,80 Q 100,40 200,70 T 400,40 L 400,120 L 0,120 Z" fill="url(#appAreaCompra)" />
+
+                      <path d="M 0,80 Q 100,40 200,70 T 400,40" stroke="url(#appLineCompra)" stroke-width="2.5"
+                        fill="none" filter="url(#appGlow)" />
+                      <path d="M 0,60 Q 100,20 200,50 T 400,20" stroke="url(#appLineVenta)" stroke-width="2" fill="none"
+                        filter="url(#appGlow)" stroke-dasharray="0" opacity="0.7" />
+
+                      <circle cx="280" cy="55" r="4" fill="#12D6EB" filter="url(#appGlow)" />
+                      <circle cx="280" cy="55" r="8" fill="#12D6EB" opacity="0.2" />
+                    </svg>
+
+                    <div
+                      class="absolute top-2 right-4 bg-[#061B3D]/90 backdrop-blur-sm border border-[#12D6EB]/30 text-white text-[9px] px-3 py-2 rounded-xl shadow-xl flex flex-col items-center gap-0.5">
+                      <span class="text-slate-400 text-[8px]">18 Jun 2026</span>
+                      <span class="font-black text-[#12D6EB] text-xs font-display">USD = S/. 3.428</span>
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-between border-t border-white/5 pt-3">
+                    <div class="flex items-center gap-1.5">
+                      <div class="w-2 h-px bg-gradient-to-r from-[#12D6EB] to-[#0B63FF] rounded-full"></div>
+                      <span class="text-[9px] text-slate-400">Compra: 3.402</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                      <div class="w-2 h-px bg-gradient-to-r from-[#0B63FF] to-purple-400 rounded-full"></div>
+                      <span class="text-[9px] text-slate-400">Venta: 3.428</span>
+                    </div>
+                  </div>
+
+                </div>
+
+                <div
+                  class="absolute -bottom-6 left-8 right-8 h-12 bg-[#0B63FF]/20 blur-2xl rounded-full pointer-events-none">
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+      </section> -->
+
+      <section id="ayuda" class="relative scroll-mt-24">
+
+        <div class="bg-[#061B3D] pt-20 pb-44 text-center relative overflow-hidden">
+
+          <div class="absolute inset-0 pointer-events-none">
+            <div class="absolute top-[-80px] left-[-80px] w-96 h-96 bg-[#0B63FF]/20 rounded-full blur-[100px]"></div>
+            <div class="absolute bottom-[-80px] right-[-80px] w-96 h-96 bg-[#12D6EB]/15 rounded-full blur-[100px]">
+            </div>
+          </div>
+
+          <div class="absolute inset-0 pointer-events-none opacity-[0.03]"
+            style="background-image: linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px); background-size: 48px 48px;">
+          </div>
+
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white font-display tracking-tight">
+              Â¿Por quÃ© cambiar con nosotros?
+            </h2>
+            <div class="w-16 h-1 bg-gradient-to-r from-altok-brand to-altok-cyan mx-auto rounded-full mt-3"></div>
+          </div>
+        </div>
+
+        <div class="bg-white pb-20 border-b border-slate-100">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto -mt-28 relative z-20">
+
+              <div
+                class="bg-white/75 backdrop-blur-md rounded-3xl p-8 border border-white/40 shadow-lg hover:shadow-2xl hover:scale-[1.02] transition-all duration-500 flex flex-col justify-between min-h-[340px] text-left group">
+                <div>
+
+                  <div
+                    class="w-14 h-14 rounded-full bg-[#0B63FF] text-white flex items-center justify-center mb-6 transition duration-300 group-hover:scale-105 shrink-0 shadow-md shadow-[#0B63FF]/20">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                    </svg>
+                  </div>
+
+                  <h3 class="text-xl sm:text-2xl font-black text-[#04142E] font-display leading-tight mb-3">
+                    Alertas de tipo de cambio
+                  </h3>
+                  <p class="text-sm sm:text-base text-slate-600 leading-relaxed font-light">
+                    Te notificamos cuando el boliviano llegue al precio que buscas. Crea tu alarma desde la App Cambia
+                    Altok.
+                  </p>
+                </div>
+
+                <a href="#"
+                  class="text-xs font-bold uppercase tracking-wider text-[#0B63FF] group-hover:text-altok-cyan transition-colors duration-300 flex items-center gap-1.5 mt-6 shrink-0">
+                  CREAR ALERTA <span class="group-hover:translate-x-1 transition-transform duration-300">&rarr;</span>
+                </a>
+              </div>
+
+              <div
+                class="bg-white/75 backdrop-blur-md rounded-3xl p-8 border border-white/40 shadow-lg hover:shadow-2xl hover:scale-[1.02] transition-all duration-500 flex flex-col justify-between min-h-[340px] text-left group">
+                <div>
+
+                  <div
+                    class="w-14 h-14 rounded-full bg-[#0B63FF] text-white flex items-center justify-center mb-6 transition duration-300 group-hover:scale-105 shrink-0 shadow-md shadow-[#0B63FF]/20">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 002 2h2a2 2 0 002-2z" />
+                    </svg>
+                  </div>
+
+                  <h3 class="text-xl sm:text-2xl font-black text-[#04142E] font-display leading-tight mb-3">
+                    TC Preferencial
+                  </h3>
+                  <p class="text-sm sm:text-base text-slate-600 leading-relaxed font-light">
+                    ObtÃ©n un tipo de cambio preferencial por WhatsApp para grandes montos corporativos o personales.
+                  </p>
+                </div>
+
+                <a href="#"
+                  class="text-xs font-bold uppercase tracking-wider text-[#0B63FF] group-hover:text-altok-cyan transition-colors duration-300 flex items-center gap-1.5 mt-6 shrink-0">
+                  SOLICITAR TASA <span class="group-hover:translate-x-1 transition-transform duration-300">&rarr;</span>
+                </a>
+              </div>
+
+              <div
+                class="bg-white/75 backdrop-blur-md rounded-3xl p-8 border border-white/40 shadow-lg hover:shadow-2xl hover:scale-[1.02] transition-all duration-500 flex flex-col justify-between min-h-[340px] text-left group">
+                <div>
+
+                  <div
+                    class="w-14 h-14 rounded-full bg-[#0B63FF] text-white flex items-center justify-center mb-6 transition duration-300 group-hover:scale-105 shrink-0 shadow-md shadow-[#0B63FF]/20">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                    </svg>
+                  </div>
+
+                  <h3 class="text-xl sm:text-2xl font-black text-[#04142E] font-display leading-tight mb-3">
+                    AtenciÃ³n por WhatsApp
+                  </h3>
+                  <p class="text-sm sm:text-base text-slate-600 leading-relaxed font-light">
+                    Â¿Tienes alguna duda? EscrÃ­benos por WhatsApp al 922 340 125 para ayudarte en tiempo real.
+                  </p>
+                </div>
+
+                <a href="https://wa.me/51922340125" target="_blank"
+                  class="text-xs font-bold uppercase tracking-wider text-[#0B63FF] group-hover:text-altok-cyan transition-colors duration-300 flex items-center gap-1.5 mt-6 shrink-0">
+                  CONTACTAR <span class="group-hover:translate-x-1 transition-transform duration-300">&rarr;</span>
+                </a>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-0 bg-[#061B3D] relative overflow-hidden">
+
+        <div class="absolute top-0 left-0 w-full h-full pointer-events-none">
+          <div class="absolute top-[-80px] left-[-80px] w-96 h-96 bg-[#0B63FF]/20 rounded-full blur-[100px]"></div>
+          <div class="absolute bottom-[-80px] right-[-80px] w-96 h-96 bg-[#12D6EB]/15 rounded-full blur-[100px]"></div>
+          <div
+            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#0B63FF]/5 rounded-full blur-[120px]">
+          </div>
+        </div>
+
+        <div class="absolute inset-0 pointer-events-none opacity-[0.04]"
+          style="background-image: linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px); background-size: 48px 48px;">
+        </div>
+
+        <div class="absolute top-12 left-[10%] w-1.5 h-1.5 bg-[#12D6EB] rounded-full opacity-60 animate-ping"
+          style="animation-duration:3s;"></div>
+        <div class="absolute top-24 right-[15%] w-1 h-1 bg-white rounded-full opacity-40 animate-ping"
+          style="animation-duration:4.5s; animation-delay:1s;"></div>
+        <div class="absolute bottom-20 left-[20%] w-1 h-1 bg-[#0B63FF] rounded-full opacity-50 animate-ping"
+          style="animation-duration:3.5s; animation-delay:0.5s;"></div>
+        <div class="absolute bottom-32 right-[25%] w-2 h-2 bg-[#12D6EB]/60 rounded-full opacity-50 animate-ping"
+          style="animation-duration:5s; animation-delay:2s;"></div>
+        <div class="absolute top-1/2 left-[5%] w-1 h-1 bg-white/50 rounded-full opacity-30 animate-ping"
+          style="animation-duration:4s; animation-delay:1.5s;"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 lg:py-14 relative z-10">
+
+          <div class="space-y-10 sm:space-y-12">
+
+            <div class="text-center max-w-3xl mx-auto space-y-4">
+              <h2
+                class="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-extrabold text-white font-display leading-tight">
+                NÃºmeros que inspiran <span
+                  class="text-transparent bg-clip-text bg-gradient-to-r from-[#12D6EB] to-[#0B63FF]">confianza</span> al
+                momento de cambiar bolivianos y soles
+              </h2>
+              <p class="text-slate-400 font-light leading-relaxed text-sm sm:text-base max-w-2xl mx-auto">
+                Nuestra trayectoria e innovaciÃ³n en el mercado cambiario peruano nos respaldan como la plataforma
+                digital preferida por miles de peruanos y empresas.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12 max-w-6xl mx-auto pt-4">
+
+              <div class="flex flex-col items-center justify-center text-center space-y-2.5 group">
+                <div class="text-[#12D6EB] mb-1 group-hover:scale-110 transition-transform duration-300">
+                  <svg class="w-9 h-9" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                  </svg>
+                </div>
+                <span
+                  class="text-3xl sm:text-4xl lg:text-5xl font-black text-white font-display tracking-tight leading-none">+
+                  5K</span>
+                <span
+                  class="text-xs sm:text-sm text-slate-400 font-medium uppercase tracking-widest leading-normal">Operaciones<br>realizadas</span>
+              </div>
+
+              <div class="flex flex-col items-center justify-center text-center space-y-2.5 group">
+                <div class="text-[#12D6EB] mb-1 group-hover:scale-110 transition-transform duration-300">
+                  <svg class="w-9 h-9" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </div>
+                <span
+                  class="text-3xl sm:text-4xl lg:text-5xl font-black text-white font-display tracking-tight leading-none">+
+                  2K</span>
+                <span
+                  class="text-xs sm:text-sm text-slate-400 font-medium uppercase tracking-widest leading-normal">Usuarios<br>registrados</span>
+              </div>
+
+              <div class="flex flex-col items-center justify-center text-center space-y-2.5 group">
+                <div class="text-[#12D6EB] mb-1 group-hover:scale-110 transition-transform duration-300">
+                  <svg class="w-9 h-9" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <span
+                  class="text-3xl sm:text-4xl lg:text-5xl font-black text-white font-display tracking-tight leading-none">+
+                 S/50K</span>
+                <span
+                  class="text-xs sm:text-sm text-slate-400 font-medium uppercase tracking-widest leading-normal">Ahorrados<br>por
+                  usuarios</span>
+              </div>
+
+              <div class="flex flex-col items-center justify-center text-center space-y-2.5 group">
+                <div class="text-[#12D6EB] mb-1 group-hover:scale-110 transition-transform duration-300">
+                  <svg class="w-9 h-9" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3" />
+                  </svg>
+                </div>
+                <span
+                  class="text-3xl sm:text-4xl lg:text-5xl font-black text-white font-display tracking-tight leading-none">+
+                  Bs/500K</span>
+                <span
+                  class="text-xs sm:text-sm text-slate-400 font-medium uppercase tracking-widest leading-normal">Bolivianos<br>cambiados</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SecciÃ³n de Testimonios y Experiencias de Usuarios -->
+      <section class="py-12 sm:py-16 lg:py-24 bg-slate-50 relative overflow-hidden">
+
+        <div
+          class="absolute top-0 right-0 w-72 h-72 bg-[#0B63FF]/5 rounded-full blur-3xl pointer-events-none -translate-y-1/2 translate-x-1/2">
+        </div>
+        <div
+          class="absolute bottom-0 left-0 w-72 h-72 bg-[#12D6EB]/5 rounded-full blur-3xl pointer-events-none translate-y-1/2 -translate-x-1/2">
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+          <!-- Cabecera de la SecciÃ³n Testimonios -->
+          <div class="text-center mb-16 space-y-4">
+            <h2 class="text-2xl sm:text-3xl sm:text-4xl font-extrabold text-[#061B3D] font-display leading-tight">
+              Lo que dicen nuestros <span
+                class="text-transparent bg-clip-text bg-gradient-to-r from-[#0B63FF] to-[#12D6EB]">usuarios</span>
+            </h2>
+            <p class="text-slate-500 font-light text-sm max-w-xl mx-auto leading-relaxed">
+              Miles de peruanos y bolivianos ya cambian con nosotros. Estas son sus experiencias.
+            </p>
+          </div>
+
+          <div class="relative">
+
+            <div class="relative overflow-hidden w-full py-4 px-1">
+              <div class="flex transition-transform duration-500 ease-out testimonial-slider"
+                   [style.--active-idx]="activeTestimonialIndex()">
+                
+                <div *ngFor="let t of testimonials; let i = index" 
+                     class="w-full md:w-1/3 shrink-0 px-3 transition-all duration-500 ease-out"
+                     [class.cursor-pointer]="i !== activeTestimonialIndex()"
+                     (click)="i !== activeTestimonialIndex() && activeTestimonialIndex.set(i)">
+                  
+                  <div class="bg-white rounded-3xl p-7 border border-slate-100 flex flex-col justify-between min-h-[280px] relative transition-all duration-500 ease-out"
+                       [class.shadow-xl]="i === activeTestimonialIndex()"
+                       [class.ring-2]="i === activeTestimonialIndex()"
+                       [class.ring-[#0B63FF]/10]="i === activeTestimonialIndex()"
+                       [class.scale-105]="i === activeTestimonialIndex()"
+                       [class.z-10]="i === activeTestimonialIndex()"
+                       [class.scale-95]="i !== activeTestimonialIndex()"
+                       [class.opacity-60]="i !== activeTestimonialIndex()"
+                       [class.hover:opacity-80]="i !== activeTestimonialIndex()">
+                    
+                    <div *ngIf="i === activeTestimonialIndex()"
+                         class="absolute top-0 left-8 right-8 h-1 bg-gradient-to-r from-[#0B63FF] to-[#12D6EB] rounded-b-full">
+                    </div>
+
+                    <div class="text-[#0B63FF]/20 font-serif leading-none"
+                      style="font-size:5rem; line-height:1; margin-top:-16px;">&ldquo;</div>
+
+                    <div class="flex gap-1 -mt-2 mb-3">
+                      <span class="text-amber-400 text-base" *ngFor="let s of [1,2,3,4,5]">â˜…</span>
+                    </div>
+
+                    <p class="text-slate-600 text-sm leading-relaxed font-light flex-1">
+                      {{ t.text }}
+                    </p>
+
+                    <div class="flex items-center gap-3 pt-5 border-t border-slate-100 mt-4">
+                      <div class="w-11 h-11 rounded-full flex items-center justify-center text-white shrink-0 shadow-md transition-all duration-300"
+                           [ngClass]="t.gender === 'female' 
+                             ? 'bg-gradient-to-br from-pink-400 to-rose-500 shadow-rose-500/20' 
+                             : 'bg-gradient-to-br from-[#0B63FF] to-[#12D6EB] shadow-[#0B63FF]/20'">
+                        
+                        <svg *ngIf="t.gender === 'female'" class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" />
+                          <path d="M12 14c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5z" />
+                          <path d="M8 7c0 2 0 4.5 1 5.5" />
+                          <path d="M16 7c0 2 0 4.5-1 5.5" />
+                        </svg>
+
+                        <svg *ngIf="t.gender !== 'female'" class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" />
+                          <path d="M12 14c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5z" />
+                        </svg>
+                      </div>
+                      <div>
+                        <p class="font-bold text-[#061B3D] text-sm font-display leading-tight">{{ t.name }}</p>
+                        <p class="text-xs text-slate-400 font-light">Usuario verificado</p>
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Controles de NavegaciÃ³n del Carrusel de Testimonios -->
+            <div class="flex items-center justify-center gap-4 sm:gap-6 mt-10">
+
+              <button (click)="prevTestimonial()"
+                class="group w-12 h-12 min-w-[48px] min-h-[48px] rounded-full border-2 border-slate-200 hover:border-[#0B63FF] bg-white hover:bg-[#0B63FF] flex items-center justify-center transition-all duration-300 shadow-sm hover:shadow-md hover:shadow-[#0B63FF]/20">
+                <svg class="w-5 h-5 text-slate-400 group-hover:text-white transition-colors duration-300" fill="none"
+                  viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+              </button>
+
+              <div class="flex items-center gap-2">
+                <button *ngFor="let t of testimonials; let i = index" (click)="activeTestimonialIndex.set(i)"
+                  class="transition-all duration-300 rounded-full" [ngClass]="i === activeTestimonialIndex()
+                ? 'w-8 h-2.5 bg-gradient-to-r from-[#0B63FF] to-[#12D6EB] shadow-sm'
+                : 'w-2.5 h-2.5 bg-slate-200 hover:bg-slate-300'">
+                </button>
+              </div>
+
+              <button (click)="nextTestimonial()"
+                class="group w-12 h-12 min-w-[48px] min-h-[48px] rounded-full border-2 border-slate-200 hover:border-[#0B63FF] bg-white hover:bg-[#0B63FF] flex items-center justify-center transition-all duration-300 shadow-sm hover:shadow-md hover:shadow-[#0B63FF]/20">
+                <svg class="w-5 h-5 text-slate-400 group-hover:text-white transition-colors duration-300" fill="none"
+                  viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+
+            </div>
+
+          </div>
+
+          <div
+            class="mt-12 sm:mt-16 bg-gradient-to-r from-[#061B3D] to-[#0B2870] rounded-3xl p-6 sm:p-8 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl shadow-[#061B3D]/20 relative overflow-hidden">
+
+            <div class="absolute top-0 right-0 w-64 h-64 bg-[#12D6EB]/10 rounded-full blur-3xl pointer-events-none">
+            </div>
+
+            <div class="absolute left-1/3 top-1/2 w-1 h-1 bg-[#12D6EB] rounded-full opacity-60 animate-ping"
+              style="animation-duration:3s;"></div>
+
+            <div class="space-y-2 relative z-10">
+              <p class="font-extrabold text-xl text-white font-display tracking-tight">
+                Ãšnete a esta increÃ­ble comunidad
+              </p>
+              <p class="text-slate-400 text-sm font-light">Â¡Solo faltas tÃº!</p>
+            </div>
+            <button
+              class="relative z-10 bg-gradient-to-r from-[#0B60queFF] to-[#12D6EB] hover:opacity-90 text-white font-bold px-8 py-3.5 rounded-2xl text-sm uppercase tracking-widest transition-all duration-300 font-display shadow-lg shadow-[#0B63FF]/30 hover:shadow-xl hover:scale-105 shrink-0">
+              RegÃ­strate ahora â†’
+            </button>
+          </div>
+
+        </div>
+      </section>
+
+      <section *ngIf="false" class="py-0 bg-[#061B3D] relative overflow-hidden">
+
+        <div class="absolute inset-0 pointer-events-none">
+          <div class="absolute top-[-60px] right-[-60px] w-[500px] h-[500px] bg-[#0B63FF]/15 rounded-full blur-[120px]">
+          </div>
+          <div
+            class="absolute bottom-[-60px] left-[-60px] w-[400px] h-[400px] bg-[#12D6EB]/10 rounded-full blur-[100px]">
+          </div>
+          <div
+            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[300px] bg-[#0B63FF]/5 rounded-full blur-[80px]">
+          </div>
+        </div>
+
+        <div class="absolute inset-0 pointer-events-none opacity-[0.04]"
+          style="background-image: linear-gradient(rgba(255,255,255,0.6) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.6) 1px, transparent 1px); background-size: 52px 52px;">
+        </div>
+
+        <div
+          class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#12D6EB]/30 to-transparent pointer-events-none">
+        </div>
+        <div
+          class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#0B63FF]/30 to-transparent pointer-events-none">
+        </div>
+
+        <div class="absolute top-16 left-[8%] w-1.5 h-1.5 bg-[#12D6EB] rounded-full opacity-70 animate-ping"
+          style="animation-duration:3.2s;"></div>
+        <div class="absolute top-32 right-[12%] w-1 h-1 bg-[#0B63FF] rounded-full opacity-50 animate-ping"
+          style="animation-duration:4.1s; animation-delay:0.8s;"></div>
+        <div class="absolute bottom-24 left-[30%] w-1 h-1 bg-white rounded-full opacity-30 animate-ping"
+          style="animation-duration:3.7s; animation-delay:1.4s;"></div>
+        <div class="absolute bottom-16 right-[20%] w-2 h-2 bg-[#12D6EB]/50 rounded-full opacity-60 animate-ping"
+          style="animation-duration:5s; animation-delay:2.2s;"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 relative z-10">
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+            <div class="lg:col-span-5 space-y-8">
+
+              <div class="space-y-4">
+                <h2
+                  class="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-extrabold font-display leading-tight text-white">
+                  El repunte del <span
+                    class="text-transparent bg-clip-text bg-gradient-to-r from-[#12D6EB] to-[#0B63FF]">boliviano</span>
+                </h2>
+                <p class="text-slate-400 font-light leading-relaxed text-sm sm:text-base">
+                  El pago de gratificaciones y retiros de AFP podrÃ­an incrementar la compra de bolivianos e impactar en
+                  el tipo de cambio. Si esto ocurre, se pueden generar grandes oportunidades de cambio.
+                </p>
+              </div>
+
+              <div class="space-y-3 pt-2">
+                <div class="flex items-center gap-2 mb-1">
+                  <div class="w-2 h-2 bg-[#12D6EB] rounded-full animate-pulse"></div>
+                  <p class="font-bold uppercase tracking-widest text-[10px] text-[#12D6EB] font-display">Noticias
+                    importantes del mes</p>
+                </div>
+                <div class="space-y-2.5">
+                  <div class="flex items-start gap-3">
+                    <p class="text-slate-300 text-xs font-light leading-relaxed">FluctuaciÃ³n por decisiones de la
+                      Reserva Federal.</p>
+                  </div>
+                  <div class="flex items-start gap-3">
+                    <p class="text-slate-300 text-xs font-light leading-relaxed">Impacto del flujo fiscal y corporativo
+                      local.</p>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="lg:col-span-7 space-y-4">
+
+              <!-- Selector de PerÃ­odo del GrÃ¡fico EstadÃ­stico -->
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 relative z-10 pb-2">
+                <span class="text-xs text-slate-300 uppercase tracking-widest font-black font-display">Seleccionar perÃ­odo</span>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <button (click)="selectMonth('junio')" [ngClass]="selectedMonth() === 'junio'
+                    ? 'bg-gradient-to-r from-[#0B63FF] to-[#12D6EB] text-white shadow-lg shadow-[#0B63FF]/30 border-transparent'
+                    : 'bg-white/5 text-slate-400 border-white/10 hover:border-[#12D6EB]/40 hover:text-white'"
+                    class="px-4.5 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all duration-300 border font-display cursor-pointer">
+                    Junio
+                  </button>
+                  <button (click)="selectMonth('mayo')" [ngClass]="selectedMonth() === 'mayo'
+                    ? 'bg-gradient-to-r from-[#0B63FF] to-[#12D6EB] text-white shadow-lg shadow-[#0B63FF]/30 border-transparent'
+                    : 'bg-white/5 text-slate-400 border-white/10 hover:border-[#12D6EB]/40 hover:text-white'"
+                    class="px-4.5 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all duration-300 border font-display cursor-pointer">
+                    Mayo
+                  </button>
+                  <button (click)="selectMonth('abril')" [ngClass]="selectedMonth() === 'abril'
+                    ? 'bg-gradient-to-r from-[#0B63FF] to-[#12D6EB] text-white shadow-lg shadow-[#0B63FF]/30 border-transparent'
+                    : 'bg-white/5 text-slate-400 border-white/10 hover:border-[#12D6EB]/40 hover:text-white'"
+                    class="px-4.5 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all duration-300 border font-display cursor-pointer">
+                    Abril
+                  </button>
+                  <button (click)="selectMonth('marzo')" [ngClass]="selectedMonth() === 'marzo'
+                    ? 'bg-gradient-to-r from-[#0B63FF] to-[#12D6EB] text-white shadow-lg shadow-[#0B63FF]/30 border-transparent'
+                    : 'bg-white/5 text-slate-400 border-white/10 hover:border-[#12D6EB]/40 hover:text-white'"
+                    class="px-4.5 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all duration-300 border font-display cursor-pointer">
+                    Marzo
+                  </button>
+                </div>
+              </div>
+
+              <div
+                class="bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl p-6 shadow-2xl relative overflow-hidden">
+
+                <div
+                  class="absolute top-0 left-8 right-8 h-px bg-gradient-to-r from-transparent via-[#12D6EB]/60 to-transparent">
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
+
+                  <div class="inline-flex bg-white/5 border border-white/10 p-0.5 rounded-xl text-xs font-semibold">
+                    <span
+                      class="px-4 py-1.5 text-slate-500 hover:text-white cursor-pointer transition-colors rounded-lg">Semana</span>
+                    <span class="px-4 py-1.5 bg-white/10 text-white rounded-lg border border-white/10">Mes</span>
+                    <span
+                      class="px-4 py-1.5 text-slate-500 hover:text-white cursor-pointer transition-colors rounded-lg">AÃ±o</span>
+                  </div>
+
+                  <div class="flex items-center gap-5 text-xs font-semibold">
+                    <div class="flex items-center gap-2">
+                      <div class="w-8 h-0.5 bg-gradient-to-r from-[#12D6EB] to-[#0B63FF] rounded-full"></div>
+                      <span class="text-slate-300">Compra</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <div class="w-8 h-0.5 bg-gradient-to-r from-[#0B63FF] to-purple-400 rounded-full"></div>
+                      <span class="text-slate-300">Venta</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-3 mb-6">
+                  <div class="bg-white/5 border border-white/5 rounded-xl p-3 text-center">
+                    <p class="text-[10px] text-slate-500 uppercase tracking-widest mb-1">Compra</p>
+                    <p class="text-lg font-black text-[#12D6EB] font-display">3.402</p>
+                  </div>
+                  <div class="bg-white/5 border border-white/5 rounded-xl p-3 text-center">
+                    <p class="text-[10px] text-slate-500 uppercase tracking-widest mb-1">Venta</p>
+                    <p class="text-lg font-black text-white font-display">3.428</p>
+                  </div>
+                  <div class="bg-white/5 border border-white/5 rounded-xl p-3 text-center">
+                    <p class="text-[10px] text-slate-500 uppercase tracking-widest mb-1">MÃ¡ximo</p>
+                    <p class="text-lg font-black text-[#0B63FF] font-display">3.481</p>
+                  </div>
+                </div>
+
+                <div class="h-44 relative">
+                  <svg class="w-full h-full" viewBox="0 0 900 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+
+                      <linearGradient id="gradCompra" x1="0" y1="0" x2="900" y2="0" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#12D6EB" />
+                        <stop offset="100%" stop-color="#0B63FF" />
+                      </linearGradient>
+
+                      <linearGradient id="gradVenta" x1="0" y1="0" x2="900" y2="0" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#0B63FF" />
+                        <stop offset="100%" stop-color="#a855f7" />
+                      </linearGradient>
+
+                      <filter id="glowCompra" x="-20%" y="-20%" width="140%" height="140%">
+                        <feGaussianBlur stdDeviation="3" result="coloredBlur" />
+                        <feMerge>
+                          <feMergeNode in="coloredBlur" />
+                          <feMergeNode in="SourceGraphic" />
+                        </feMerge>
+                      </filter>
+
+                      <filter id="glowVenta" x="-20%" y="-20%" width="140%" height="140%">
+                        <feGaussianBlur stdDeviation="3" result="coloredBlur" />
+                        <feMerge>
+                          <feMergeNode in="coloredBlur" />
+                          <feMergeNode in="SourceGraphic" />
+                        </feMerge>
+                      </filter>
+
+                      <linearGradient id="areaCompra" x1="0" y1="0" x2="0" y2="150" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#12D6EB" stop-opacity="0.15" />
+                        <stop offset="100%" stop-color="#12D6EB" stop-opacity="0" />
+                      </linearGradient>
+
+                      <linearGradient id="areaVenta" x1="0" y1="0" x2="0" y2="150" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#0B63FF" stop-opacity="0.10" />
+                        <stop offset="100%" stop-color="#0B63FF" stop-opacity="0" />
+                      </linearGradient>
+                    </defs>
+
+                    <line x1="0" y1="20" x2="900" y2="20" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+                    <line x1="0" y1="55" x2="900" y2="55" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+                    <line x1="0" y1="90" x2="900" y2="90" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+                    <line x1="0" y1="125" x2="900" y2="125" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+
+                    <text x="5" y="15" fill="rgba(148,163,184,0.7)" font-size="10" font-family="monospace">MÃ¡ximo</text>
+                    <text x="5" y="68" fill="rgba(148,163,184,0.7)" font-size="10" font-family="monospace">3.481</text>
+                    <text x="5" y="128" fill="rgba(148,163,184,0.7)" font-size="10"
+                      font-family="monospace">MÃ­nimo</text>
+
+                    <path [attr.d]="chartData().compra + ' L 900,150 L 0,150 Z'" fill="url(#areaCompra)"
+                      class="transition-all duration-700" />
+
+                    <path [attr.d]="chartData().venta + ' L 900,150 L 0,150 Z'" fill="url(#areaVenta)"
+                      class="transition-all duration-700" />
+
+                    <path [attr.d]="chartData().compra" stroke="url(#gradCompra)" stroke-width="2.5" fill="none"
+                      filter="url(#glowCompra)" class="transition-all duration-700 ease-in-out" />
+
+                    <path [attr.d]="chartData().venta" stroke="url(#gradVenta)" stroke-width="2.5" fill="none"
+                      filter="url(#glowVenta)" class="transition-all duration-700 ease-in-out" />
+                  </svg>
+
+                  <div class="absolute bottom-0 left-4 text-[9px] text-slate-500 font-mono">2026 Mayo</div>
+                  <div class="absolute bottom-0 right-4 text-[9px] text-slate-500 font-mono">2026 Junio</div>
+                </div>
+
+                <!-- Pie de Tarjeta: InformaciÃ³n de Ãšltima ActualizaciÃ³n del Tipo de Cambio -->
+                <div class="flex items-center justify-center gap-2 border-t border-white/5 pt-4 mt-4">
+                  <div class="w-1.5 h-1.5 bg-[#12D6EB] rounded-full animate-pulse"></div>
+                  <p class="text-center text-[10px] text-slate-500 font-mono tracking-wide">
+                    Tipo de cambio actualizado el 18/06/2026 a las 13:30 horas
+                  </p>
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+
+    <div *ngIf="isAyuda()" class="space-y-0 animate-fade-in bg-white min-h-[60vh] pb-24">
+      <!-- Cabecera de la SecciÃ³n de Preguntas Frecuentes -->
+      <header
+        class="relative bg-gradient-to-br from-[#04142E] via-[#061B3D] to-[#0B63FF] text-white overflow-hidden pb-16 pt-16 px-4 sm:px-6 lg:px-8 text-center rounded-b-[40px] shadow-lg">
+        <div class="max-w-4xl mx-auto space-y-4">
+          <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight text-white font-display">
+            Preguntas Frecuentes
+          </h1>
+          <div class="w-16 h-1 bg-gradient-to-r from-altok-brand to-altok-cyan mx-auto rounded-full"></div>
+          <p class="text-sm sm:text-base text-white/80 max-w-2xl mx-auto font-light leading-relaxed">
+            Â¿Tienes preguntas acerca de Cambia Altok? Â¡Esperamos que esta lista de preguntas frecuentes pueda ayudarte!
+          </p>
+        </div>
+      </header>
+
+      <!-- AcordeÃ³n de Preguntas Frecuentes (FAQ) -->
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-12">
+
+        <div class="space-y-4">
+          <h3 class="text-lg font-bold text-[#04142E] font-display">Sobre el proceso de cambio</h3>
+          <div
+            class="border-t border-slate-100 divide-y divide-slate-100 bg-white rounded-2xl shadow-sm border border-slate-100/80 overflow-hidden">
+
+            <div class="group">
+              <button (click)="toggleAyudaFaq('proceso_1')"
+                class="w-full py-4 px-6 flex items-center justify-between text-left focus:outline-none transition-all hover:bg-slate-50/50">
+                <span class="text-sm font-semibold text-[#04142E] pr-4 group-hover:text-[#0B63FF] transition">Â¿CuÃ¡l es
+                  el procedimiento de cambio?</span>
+                <span class="text-lg font-bold text-[#12D6EB] transition transform select-none shrink-0"
+                  [class.rotate-45]="faqAyudaOpen()['proceso_1']">+</span>
+              </button>
+              <div *ngIf="faqAyudaOpen()['proceso_1']"
+                class="px-6 pb-5 text-xs text-slate-500 font-light leading-relaxed animate-fade-in">
+                Para cambiar soles o bolivianos, primero cotiza tu operaciÃ³n en nuestra calculadora, selecciona tu
+                cuenta de destino, realiza la transferencia desde la app o web de tu banco a la cuenta de Cambia Altok
+                que te indiquemos y, finalmente, ingresa tu nÃºmero de operaciÃ³n. Â¡Tu dinero estarÃ¡ en tu cuenta en un
+                promedio de 15 minutos!
+              </div>
+            </div>
+
+            <div class="group">
+              <button (click)="toggleAyudaFaq('proceso_2')"
+                class="w-full py-4 px-6 flex items-center justify-between text-left focus:outline-none transition-all hover:bg-slate-50/50">
+                <span class="text-sm font-semibold text-[#04142E] pr-4 group-hover:text-[#0B63FF] transition">Â¿Con quÃ©
+                  bancos trabajan?</span>
+                <span class="text-lg font-bold text-[#12D6EB] transition transform select-none shrink-0"
+                  [class.rotate-45]="faqAyudaOpen()['proceso_2']">+</span>
+              </button>
+              <div *ngIf="faqAyudaOpen()['proceso_2']"
+                class="px-6 pb-5 text-xs text-slate-500 font-light leading-relaxed animate-fade-in">
+                Trabajamos con transferencias inmediatas con el BCP e Interbank en todo el paÃ­s. Para BanBif, BBVA,
+                Scotiabank y Banco Pichincha, operamos de manera inmediata para cuentas registradas en Lima. Para otras
+                regiones o bancos, las transferencias se procesan de forma interbancaria diferida y pueden tomar hasta
+                24 horas Ãºtiles.
+              </div>
+            </div>
+
+            <div class="group">
+              <button (click)="toggleAyudaFaq('proceso_3')"
+                class="w-full py-4 px-6 flex items-center justify-between text-left focus:outline-none transition-all hover:bg-slate-50/50">
+                <span class="text-sm font-semibold text-[#04142E] pr-4 group-hover:text-[#0B63FF] transition">Â¿En cuÃ¡nto
+                  tiempo tendrÃ© mi cambio?</span>
+                <span class="text-lg font-bold text-[#12D6EB] transition transform select-none shrink-0"
+                  [class.rotate-45]="faqAyudaOpen()['proceso_3']">+</span>
+              </button>
+              <div *ngIf="faqAyudaOpen()['proceso_3']"
+                class="px-6 pb-5 text-xs text-slate-500 font-light leading-relaxed animate-fade-in">
+                Las operaciones inmediatas demoran en promedio 15 minutos desde que validamos tu transferencia. Para
+                transferencias interbancarias, la duraciÃ³n depende de los horarios establecidos por la CÃ¡mara de
+                CompensaciÃ³n ElectrÃ³nica (CCE), realizÃ¡ndose en el transcurso del dÃ­a o en la maÃ±ana del siguiente dÃ­a
+                Ãºtil.
+              </div>
+            </div>
+
+            <div class="group">
+              <button (click)="toggleAyudaFaq('proceso_4')"
+                class="w-full py-4 px-6 flex items-center justify-between text-left focus:outline-none transition-all hover:bg-slate-50/50">
+                <span class="text-sm font-semibold text-[#04142E] pr-4 group-hover:text-[#0B63FF] transition">Â¿DÃ³nde
+                  encuentro el nÃºmero de operaciÃ³n?</span>
+                <span class="text-lg font-bold text-[#12D6EB] transition transform select-none shrink-0"
+                  [class.rotate-45]="faqAyudaOpen()['proceso_4']">+</span>
+              </button>
+              <div *ngIf="faqAyudaOpen()['proceso_4']"
+                class="px-6 pb-5 text-xs text-slate-500 font-light leading-relaxed animate-fade-in">
+                Puedes encontrar este nÃºmero directamente en la constancia de transferencia emitida por la app de tu
+                banco. Usualmente estÃ¡ rotulado como "NÃºmero de operaciÃ³n", "Nro. de referencia" o "NÃºmero de
+                transacciÃ³n" y consta de 6 a 12 dÃ­gitos.
+              </div>
+            </div>
+
+            <div class="group">
+              <button (click)="toggleAyudaFaq('proceso_5')"
+                class="w-full py-4 px-6 flex items-center justify-between text-left focus:outline-none transition-all hover:bg-slate-50/50">
+                <span class="text-sm font-semibold text-[#04142E] pr-4 group-hover:text-[#0B63FF] transition">Â¿Por quÃ©
+                  solo me permite seleccionar la cuenta de destino? Â¿CÃ³mo debitarÃ¡n el dinero?</span>
+                <span class="text-lg font-bold text-[#12D6EB] transition transform select-none shrink-0"
+                  [class.rotate-45]="faqAyudaOpen()['proceso_5']">+</span>
+              </button>
+              <div *ngIf="faqAyudaOpen()['proceso_5']"
+                class="px-6 pb-5 text-xs text-slate-500 font-light leading-relaxed animate-fade-in">
+                Por razones de mÃ¡xima seguridad, Cambia Altok no tiene acceso para debitar dinero directamente de tus
+                cuentas bancarias. Eres tÃº quien debe ingresar a la app de tu banco y hacer la transferencia de forma
+                manual hacia la cuenta de destino de Cambia Altok provista durante la operaciÃ³n.
+              </div>
+            </div>
+
+            <div class="group">
+              <button (click)="toggleAyudaFaq('proceso_6')"
+                class="w-full py-4 px-6 flex items-center justify-between text-left focus:outline-none transition-all hover:bg-slate-50/50">
+                <span class="text-sm font-semibold text-[#04142E] pr-4 group-hover:text-[#0B63FF] transition">Â¿Hasta quÃ©
+                  monto puedo cambiar en Cambia Altok?</span>
+                <span class="text-lg font-bold text-[#12D6EB] transition transform select-none shrink-0"
+                  [class.rotate-45]="faqAyudaOpen()['proceso_6']">+</span>
+              </button>
+              <div *ngIf="faqAyudaOpen()['proceso_6']"
+                class="px-6 pb-5 text-xs text-slate-500 font-light leading-relaxed animate-fade-in">
+                No hay un lÃ­mite mÃ¡ximo de cambio. Para operaciones mayores a 35,000 Bs. o S/. 18,000 soles, disponemos
+                de tasas preferenciales mejoradas que puedes negociar de forma instantÃ¡nea contactando con nuestros
+                operadores.
+              </div>
+            </div>
+
+            <div class="group">
+              <button (click)="toggleAyudaFaq('proceso_7')"
+                class="w-full py-4 px-6 flex items-center justify-between text-left focus:outline-none transition-all hover:bg-slate-50/50">
+                <span class="text-sm font-semibold text-[#04142E] pr-4 group-hover:text-[#0B63FF] transition">Â¿Hay algÃºn
+                  monto mÃ­nimo por transacciÃ³n?</span>
+                <span class="text-lg font-bold text-[#12D6EB] transition transform select-none shrink-0"
+                  [class.rotate-45]="faqAyudaOpen()['proceso_7']">+</span>
+              </button>
+              <div *ngIf="faqAyudaOpen()['proceso_7']"
+                class="px-6 pb-5 text-xs text-slate-500 font-light leading-relaxed animate-fade-in">
+                El monto mÃ­nimo para procesar un cambio en nuestra plataforma es de 70 Bs. o su contravalor en soles
+                peruanos.
+              </div>
+            </div>
+
+            <div class="group">
+              <button (click)="toggleAyudaFaq('proceso_8')"
+                class="w-full py-4 px-6 flex items-center justify-between text-left focus:outline-none transition-all hover:bg-slate-50/50">
+                <span class="text-sm font-semibold text-[#04142E] pr-4 group-hover:text-[#0B63FF] transition">Â¿CuÃ¡l es
+                  mi cupÃ³n de bienvenida?</span>
+                <span class="text-lg font-bold text-[#12D6EB] transition transform select-none shrink-0"
+                  [class.rotate-45]="faqAyudaOpen()['proceso_8']">+</span>
+              </button>
+              <div *ngIf="faqAyudaOpen()['proceso_8']"
+                class="px-6 pb-5 text-xs text-slate-500 font-light leading-relaxed animate-fade-in">
+                Los nuevos usuarios registrados pueden utilizar el cupÃ³n **MIPRIMERKAMBIO** en su primera transacciÃ³n
+                para recibir una mejora especial en el margen de su tipo de cambio.
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <h3 class="text-lg font-bold text-[#04142E] font-display">Sobre seguridad</h3>
+          <div
+            class="border-t border-slate-100 divide-y divide-slate-100 bg-white rounded-2xl shadow-sm border border-slate-100/80 overflow-hidden">
+
+            <div class="group">
+              <button (click)="toggleAyudaFaq('seguridad_1')"
+                class="w-full py-4 px-6 flex items-center justify-between text-left focus:outline-none transition-all hover:bg-slate-50/50">
+                <span class="text-sm font-semibold text-[#04142E] pr-4 group-hover:text-[#0B63FF] transition">Â¿CuÃ¡les
+                  son las plataformas oficiales de Cambia Altok?</span>
+                <span class="text-lg font-bold text-[#12D6EB] transition transform select-none shrink-0"
+                  [class.rotate-45]="faqAyudaOpen()['seguridad_1']">+</span>
+              </button>
+              <div *ngIf="faqAyudaOpen()['seguridad_1']"
+                class="px-6 pb-5 text-xs text-slate-500 font-light leading-relaxed animate-fade-in">
+                Nuestras Ãºnicas plataformas oficiales son el portal web oficial (https://cambiaaltok.com) y nuestras
+                aplicaciones mÃ³viles oficiales disponibles en Google Play (Android), App Store (iOS) y AppGallery
+                (Huawei). No realices operaciones fuera de estas plataformas.
+              </div>
+            </div>
+
+            <div class="group">
+              <button (click)="toggleAyudaFaq('seguridad_2')"
+                class="w-full py-4 px-6 flex items-center justify-between text-left focus:outline-none transition-all hover:bg-slate-50/50">
+                <span class="text-sm font-semibold text-[#04142E] pr-4 group-hover:text-[#0B63FF] transition">Â¿Es
+                  necesaria la validaciÃ³n de identidad?</span>
+                <span class="text-lg font-bold text-[#12D6EB] transition transform select-none shrink-0"
+                  [class.rotate-45]="faqAyudaOpen()['seguridad_2']">+</span>
+              </button>
+              <div *ngIf="faqAyudaOpen()['seguridad_2']"
+                class="px-6 pb-5 text-xs text-slate-500 font-light leading-relaxed animate-fade-in">
+                SÃ­, es una exigencia legal dictaminada por la Superintendencia de Banca, Seguros y AFP (SBS) y la Unidad
+                de Inteligencia Financiera (UIF) en el marco de prevenciÃ³n de lavado de activos. Todo usuario debe
+                verificar su identidad antes de cambiar dinero.
+              </div>
+            </div>
+
+            <div class="group">
+              <button (click)="toggleAyudaFaq('seguridad_3')"
+                class="w-full py-4 px-6 flex items-center justify-between text-left focus:outline-none transition-all hover:bg-slate-50/50">
+                <span class="text-sm font-semibold text-[#04142E] pr-4 group-hover:text-[#0B63FF] transition">Â¿CÃ³mo
+                  realizo mi validaciÃ³n de identidad?</span>
+                <span class="text-lg font-bold text-[#12D6EB] transition transform select-none shrink-0"
+                  [class.rotate-45]="faqAyudaOpen()['seguridad_3']">+</span>
+              </button>
+              <div *ngIf="faqAyudaOpen()['seguridad_3']"
+                class="px-6 pb-5 text-xs text-slate-500 font-light leading-relaxed animate-fade-in">
+                Al registrarte, completa tus datos personales y carga fotos nÃ­tidas de tu documento de identidad (DNI,
+                CarnÃ© de ExtranjerÃ­a o Pasaporte). Para completar la validaciÃ³n biomÃ©trica, se te solicitarÃ¡ una selfi
+                rÃ¡pida. El proceso se aprueba de forma automÃ¡tica en pocos segundos.
+              </div>
+            </div>
+
+            <div class="group">
+              <button (click)="toggleAyudaFaq('seguridad_4')"
+                class="w-full py-4 px-6 flex items-center justify-between text-left focus:outline-none transition-all hover:bg-slate-50/50">
+                <span
+                  class="text-sm font-semibold text-[#04142E] pr-4 group-hover:text-[#0B63FF] transition italic">Â¿Cambia
+                  Altok es seguro?</span>
+                <span class="text-lg font-bold text-[#12D6EB] transition transform select-none shrink-0"
+                  [class.rotate-45]="faqAyudaOpen()['seguridad_4']">+</span>
+              </button>
+              <div *ngIf="faqAyudaOpen()['seguridad_4']"
+                class="px-6 pb-5 text-xs text-slate-500 font-light leading-relaxed animate-fade-in">
+                SÃ­. Cambia Altok es una empresa regulada por la SBS mediante ResoluciÃ³n de Registro Nro. 00335-2017.
+                Manejamos altos estÃ¡ndares de cifrado SSL/TLS de grado bancario para proteger toda tu informaciÃ³n y
+                operaciones financieras.
+              </div>
+            </div>
+
+            <div class="group">
+              <button (click)="toggleAyudaFaq('seguridad_5')"
+                class="w-full py-4 px-6 flex items-center justify-between text-left focus:outline-none transition-all hover:bg-slate-50/50">
+                <span class="text-sm font-semibold text-[#04142E] pr-4 group-hover:text-[#0B63FF] transition">Â¿Puedo
+                  enviar mi cambio a una cuenta que no es mÃ­a?</span>
+                <span class="text-lg font-bold text-[#12D6EB] transition transform select-none shrink-0"
+                  [class.rotate-45]="faqAyudaOpen()['seguridad_5']">+</span>
+              </button>
+              <div *ngIf="faqAyudaOpen()['seguridad_5']"
+                class="px-6 pb-5 text-xs text-slate-500 font-light leading-relaxed animate-fade-in">
+                No. Por regulaciones estrictas contra el fraude y lavado de dinero, todas las transferencias de origen y
+                las cuentas bancarias de destino deben pertenecer Ãºnica y exclusivamente al mismo titular que estÃ¡
+                registrado en Cambia Altok.
+              </div>
+            </div>
+
+            <div class="group">
+              <button (click)="toggleAyudaFaq('seguridad_6')"
+                class="w-full py-4 px-6 flex items-center justify-between text-left focus:outline-none transition-all hover:bg-slate-50/50">
+                <span class="text-sm font-semibold text-[#04142E] pr-4 group-hover:text-[#0B63FF] transition">Â¿Cambia
+                  Altok cambia criptomonedas u ofrece servicios de inversiÃ³n?</span>
+                <span class="text-lg font-bold text-[#12D6EB] transition transform select-none shrink-0"
+                  [class.rotate-45]="faqAyudaOpen()['seguridad_6']">+</span>
+              </button>
+              <div *ngIf="faqAyudaOpen()['seguridad_6']"
+                class="px-6 pb-5 text-xs text-slate-500 font-light leading-relaxed animate-fade-in">
+                No. Cambia Altok funciona Ãºnicamente como una plataforma digital de cambio de bolivianos y soles fÃ­sicas
+                de curso legal (soles peruanos y bolivianos americanos). No gestionamos criptomonedas, acciones o
+                carteras de inversiÃ³n.
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <h3 class="text-lg font-bold text-[#04142E] font-display">Operaciones frecuentes</h3>
+          <div
+            class="border-t border-slate-100 divide-y divide-slate-100 bg-white rounded-2xl shadow-sm border border-slate-100/80 overflow-hidden">
+
+            <div class="group">
+              <button (click)="toggleAyudaFaq('frecuentes_1')"
+                class="w-full py-4 px-6 flex items-center justify-between text-left focus:outline-none transition-all hover:bg-slate-50/50">
+                <span class="text-sm font-semibold text-[#04142E] pr-4 group-hover:text-[#0B63FF] transition">Â¿CÃ³mo
+                  guardo mi operaciÃ³n como "OperaciÃ³n frecuente"?</span>
+                <span class="text-lg font-bold text-[#12D6EB] transition transform select-none shrink-0"
+                  [class.rotate-45]="faqAyudaOpen()['frecuentes_1']">+</span>
+              </button>
+              <div *ngIf="faqAyudaOpen()['frecuentes_1']"
+                class="px-6 pb-5 text-xs text-slate-500 font-light leading-relaxed animate-fade-in">
+                Durante el proceso de ingreso de datos para tu transferencia, verÃ¡s una casilla de verificaciÃ³n que
+                indica "Guardar como operaciÃ³n frecuente". Al marcarla, podrÃ¡s asignarle un alias (ej. "Pago de Tarjeta
+                BCP") para seleccionarla directamente en tus prÃ³ximos cambios.
+              </div>
+            </div>
+
+            <div class="group">
+              <button (click)="toggleAyudaFaq('frecuentes_2')"
+                class="w-full py-4 px-6 flex items-center justify-between text-left focus:outline-none transition-all hover:bg-slate-50/50">
+                <span class="text-sm font-semibold text-[#04142E] pr-4 group-hover:text-[#0B63FF] transition">Â¿CuÃ¡ntas
+                  operaciones frecuentes puedo guardar?</span>
+                <span class="text-lg font-bold text-[#12D6EB] transition transform select-none shrink-0"
+                  [class.rotate-45]="faqAyudaOpen()['frecuentes_2']">+</span>
+              </button>
+              <div *ngIf="faqAyudaOpen()['frecuentes_2']"
+                class="px-6 pb-5 text-xs text-slate-500 font-light leading-relaxed animate-fade-in">
+                No hay un lÃ­mite de almacenamiento. Puedes guardar todas las cuentas y operaciones recurrentes que
+                desees para acelerar tus flujos mensuales de cambio de dinero.
+              </div>
+            </div>
+
+            <div class="group">
+              <button (click)="toggleAyudaFaq('frecuentes_3')"
+                class="w-full py-4 px-6 flex items-center justify-between text-left focus:outline-none transition-all hover:bg-slate-50/50">
+                <span class="text-sm font-semibold text-[#04142E] pr-4 group-hover:text-[#0B63FF] transition">Â¿Puedo
+                  modificar los datos de mi operaciÃ³n frecuente? Â¿QuÃ© sucede si lo hago?</span>
+                <span class="text-lg font-bold text-[#12D6EB] transition transform select-none shrink-0"
+                  [class.rotate-45]="faqAyudaOpen()['frecuentes_3']">+</span>
+              </button>
+              <div *ngIf="faqAyudaOpen()['frecuentes_3']"
+                class="px-6 pb-5 text-xs text-slate-500 font-light leading-relaxed animate-fade-in">
+                SÃ­, puedes modificar los datos de tus cuentas bancarias y alias guardados desde la configuraciÃ³n de tu
+                perfil. Al guardar los cambios, las nuevas especificaciones se aplicarÃ¡n automÃ¡ticamente a tus futuras
+                transferencias.
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <h3 class="text-lg font-bold text-[#04142E] font-display">Otras preguntas</h3>
+          <div
+            class="border-t border-slate-100 divide-y divide-slate-100 bg-white rounded-2xl shadow-sm border border-slate-100/80 overflow-hidden">
+
+            <div class="group">
+              <button (click)="toggleAyudaFaq('otras_1')"
+                class="w-full py-4 px-6 flex items-center justify-between text-left focus:outline-none transition-all hover:bg-slate-50/50">
+                <span class="text-sm font-semibold text-[#04142E] pr-4 group-hover:text-[#0B63FF] transition">Â¿QuÃ© es el
+                  ahorro acumulado? Â¿Puedo retirarlo?</span>
+                <span class="text-lg font-bold text-[#12D6EB] transition transform select-none shrink-0"
+                  [class.rotate-45]="faqAyudaOpen()['otras_1']">+</span>
+              </button>
+              <div *ngIf="faqAyudaOpen()['otras_1']"
+                class="px-6 pb-5 text-xs text-slate-500 font-light leading-relaxed animate-fade-in">
+                El ahorro acumulado es un indicador de referencia en tu perfil que muestra la suma total aproximada que
+                has ahorrado al operar con Cambia Altok en vez de cambiar con los bancos tradicionales. No constituye un
+                saldo en efectivo y no es retirable.
+              </div>
+            </div>
+
+            <div class="group">
+              <button (click)="toggleAyudaFaq('otras_2')"
+                class="w-full py-4 px-6 flex items-center justify-between text-left focus:outline-none transition-all hover:bg-slate-50/50">
+                <span class="text-sm font-semibold text-[#04142E] pr-4 group-hover:text-[#0B63FF] transition">Â¿Hay algÃºn
+                  cobro/comisiÃ³n de parte de Cambia Altok por el cambio que haga?</span>
+                <span class="text-lg font-bold text-[#12D6EB] transition transform select-none shrink-0"
+                  [class.rotate-45]="faqAyudaOpen()['otras_2']">+</span>
+              </button>
+              <div *ngIf="faqAyudaOpen()['otras_2']"
+                class="px-6 pb-5 text-xs text-slate-500 font-light leading-relaxed animate-fade-in">
+                No cobramos comisiones ni tasas de servicio adicionales. El tipo de cambio cotizado en la calculadora al
+                inicio de tu operaciÃ³n es el valor neto e invariable que se transferirÃ¡ a tu cuenta.
+              </div>
+            </div>
+
+            <div class="group">
+              <button (click)="toggleAyudaFaq('otras_3')"
+                class="w-full py-4 px-6 flex items-center justify-between text-left focus:outline-none transition-all hover:bg-slate-50/50">
+                <span class="text-sm font-semibold text-[#04142E] pr-4 group-hover:text-[#0B63FF] transition">Â¿Puedo
+                  pagar mi tarjeta de crÃ©dito?</span>
+                <span class="text-lg font-bold text-[#12D6EB] transition transform select-none shrink-0"
+                  [class.rotate-45]="faqAyudaOpen()['otras_3']">+</span>
+              </button>
+              <div *ngIf="faqAyudaOpen()['otras_3']"
+                class="px-6 pb-5 text-xs text-slate-500 font-light leading-relaxed animate-fade-in">
+                SÃ­, puedes indicar como cuenta de destino una cuenta de ahorros y luego pagar tu tarjeta desde la app de
+                tu banco habitual. Si el banco permite abono directo a la tarjeta por transferencia ordinaria, tambiÃ©n
+                puedes registrarla como destino de fondos.
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <h3 class="text-lg font-bold text-[#04142E] font-display">Legal</h3>
+          <div
+            class="border-t border-slate-100 divide-y divide-slate-100 bg-white rounded-2xl shadow-sm border border-slate-100/80 overflow-hidden">
+
+            <div class="group">
+              <button (click)="toggleAyudaFaq('legal_1')"
+                class="w-full py-4 px-6 flex items-center justify-between text-left focus:outline-none transition-all hover:bg-slate-50/50">
+                <span class="text-sm font-bold text-[#04142E] pr-4 group-hover:text-[#0B63FF] transition">TÃ©rminos y
+                  condiciones</span>
+                <span class="text-lg font-bold text-[#12D6EB] transition transform select-none shrink-0"
+                  [class.rotate-45]="faqAyudaOpen()['legal_1']">+</span>
+              </button>
+              <div *ngIf="faqAyudaOpen()['legal_1']"
+                class="px-6 pb-5 text-xs text-slate-500 font-light leading-relaxed animate-fade-in">
+                Nuestros TÃ©rminos y Condiciones regulan el acuerdo legal, las obligaciones operativas, los plazos
+                bancarios, y las responsabilidades del usuario al utilizar la plataforma de Cambia Altok. Puedes
+                consultarlos al completo en el enlace del pie de pÃ¡gina.
+              </div>
+            </div>
+
+            <div class="group">
+              <button (click)="toggleAyudaFaq('legal_2')"
+                class="w-full py-4 px-6 flex items-center justify-between text-left focus:outline-none transition-all hover:bg-slate-50/50">
+                <span class="text-sm font-bold text-[#04142E] pr-4 group-hover:text-[#0B63FF] transition">PolÃ­ticas de
+                  privacidad</span>
+                <span class="text-lg font-bold text-[#12D6EB] transition transform select-none shrink-0"
+                  [class.rotate-45]="faqAyudaOpen()['legal_2']">+</span>
+              </button>
+              <div *ngIf="faqAyudaOpen()['legal_2']"
+                class="px-6 pb-5 text-xs text-slate-500 font-light leading-relaxed animate-fade-in">
+                Nos comprometemos a salvaguardar tu informaciÃ³n privada bajo los estÃ¡ndares de la Ley Nro. 29733 de
+                ProtecciÃ³n de Datos Personales de PerÃº. Detalla cÃ³mo gestionamos tu informaciÃ³n bancaria e identidad.
+              </div>
+            </div>
+
+            <div class="group">
+              <button (click)="toggleAyudaFaq('legal_3')"
+                class="w-full py-4 px-6 flex items-center justify-between text-left focus:outline-none transition-all hover:bg-slate-50/50">
+                <span class="text-sm font-bold text-[#04142E] pr-4 group-hover:text-[#0B63FF] transition">PolÃ­ticas de
+                  cookies</span>
+                <span class="text-lg font-bold text-[#12D6EB] transition transform select-none shrink-0"
+                  [class.rotate-45]="faqAyudaOpen()['legal_3']">+</span>
+              </button>
+              <div *ngIf="faqAyudaOpen()['legal_3']"
+                class="px-6 pb-5 text-xs text-slate-500 font-light leading-relaxed animate-fade-in">
+                Empleamos cookies tÃ©cnicas, analÃ­ticas y de marketing para mejorar el rendimiento del sitio web y
+                proveerte de anuncios personalizados. Puedes restringir el uso de cookies modificando la configuraciÃ³n
+                de tu navegador de internet.
+              </div>
+            </div>
+
+            <div class="group">
+              <button (click)="toggleAyudaFaq('legal_4')"
+                class="w-full py-4 px-6 flex items-center justify-between text-left focus:outline-none transition-all hover:bg-slate-50/50">
+                <span class="text-sm font-bold text-[#04142E] pr-4 group-hover:text-[#0B63FF] transition">Kambi
+                  Koinks</span>
+                <span class="text-lg font-bold text-[#12D6EB] transition transform select-none shrink-0"
+                  [class.rotate-45]="faqAyudaOpen()['legal_4']">+</span>
+              </button>
+              <div *ngIf="faqAyudaOpen()['legal_4']"
+                class="px-6 pb-5 text-xs text-slate-500 font-light leading-relaxed animate-fade-in">
+                Kambi Koinks es nuestro programa de fidelizaciÃ³n exclusivo. Al acumular Koinks mediante transacciones
+                continuadas en la plataforma, podrÃ¡s desbloquear de forma automatizada mejores tipos de cambio mediante
+                cupones especiales.
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div *ngIf="isContacto()"
+      class="space-y-0 animate-fade-in bg-[#F4F7FB] min-h-[60vh] pb-24 relative overflow-hidden">
+
+      <div class="absolute inset-0 pointer-events-none">
+        <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-[#0B63FF]/5 rounded-full blur-[130px]"></div>
+        <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-[#12D6EB]/5 rounded-full blur-[110px]"></div>
+      </div>
+
+      <!-- Cabecera de la SecciÃ³n de Contacto -->
+      <header
+        class="relative bg-gradient-to-br from-[#04142E] via-[#061B3D] to-[#0B63FF] text-white overflow-hidden pb-16 pt-16 px-4 sm:px-6 lg:px-8 text-center rounded-b-[40px] shadow-lg">
+
+        <div class="absolute inset-0 pointer-events-none opacity-[0.03]"
+          style="background-image: linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px); background-size: 48px 48px;">
+        </div>
+
+        <div class="max-w-4xl mx-auto space-y-3 relative z-10 flex flex-col items-center">
+          <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight text-white font-display">
+            Estamos para <span class="text-[#12D6EB]">ayudarte</span>.
+          </h1>
+          <p class="text-sm sm:text-base text-white/85 max-w-2xl mx-auto font-light leading-relaxed">
+            EncuÃ©ntranos por el canal que prefieras. Respondemos rÃ¡pido â€” sin chatbots.
+          </p>
+        </div>
+      </header>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16 relative z-10">
+
+        <!-- Canales de AtenciÃ³n (VisÃ­tanos, LlÃ¡manos, EscrÃ­benos) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-200 bg-white rounded-3xl shadow-lg border border-slate-100 overflow-hidden">
+
+          <div class="flex flex-col items-center text-center p-10 gap-5 hover:bg-slate-50 transition-colors duration-300 group">
+            <div class="w-16 h-16 flex items-center justify-center">
+              <svg class="w-14 h-14 text-[#0B63FF] group-hover:scale-110 transition-transform duration-300" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+              </svg>
+            </div>
+            <h4 class="text-sm font-black text-[#04142E] uppercase tracking-[0.2em] font-display">VisÃ­tanos</h4>
+            <p class="text-sm text-slate-500 leading-relaxed font-light">
+              EncuÃ©ntranos en nuestra oficina en<br/>Miraflores. Atendemos de lunes a viernes,<br/>de 9am a 6pm.
+            </p>
+            <a href="https://maps.google.com/?q=Calle+Arias+Schreiber+165+Miraflores+Lima" target="_blank"
+              class="text-[#0B63FF] font-bold text-sm hover:underline transition">
+              Cal. Arias Schreiber 165, Miraflores
+            </a>
+          </div>
+
+          <div class="flex flex-col items-center text-center p-10 gap-5 hover:bg-slate-50 transition-colors duration-300 group">
+            <div class="w-16 h-16 flex items-center justify-center">
+              <svg class="w-14 h-14 text-[#0B63FF] group-hover:scale-110 transition-transform duration-300" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.01-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+              </svg>
+            </div>
+            <h4 class="text-sm font-black text-[#04142E] uppercase tracking-[0.2em] font-display">LlÃ¡manos</h4>
+            <p class="text-sm text-slate-500 leading-relaxed font-light">
+              Nuestro equipo estÃ¡ listo para atenderte.<br/>Respuestas rÃ¡pidas y sin intermediarios.
+            </p>
+            <a href="tel:+51994790996"
+              class="text-[#0B63FF] font-bold text-sm hover:underline transition">
+              +51 994 790 996
+            </a>
+          </div>
+
+          <div class="flex flex-col items-center text-center p-10 gap-5 hover:bg-slate-50 transition-colors duration-300 group">
+            <div class="w-16 h-16 flex items-center justify-center">
+              <svg class="w-14 h-14 text-[#0B63FF] group-hover:scale-110 transition-transform duration-300" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+              </svg>
+            </div>
+            <h4 class="text-sm font-black text-[#04142E] uppercase tracking-[0.2em] font-display">EscrÃ­benos</h4>
+            <p class="text-sm text-slate-500 leading-relaxed font-light">
+              Te respondemos en menos de 24 horas.<br/>Para consultas, operaciones y soporte.
+            </p>
+            <a href="mailto:operaciones@srcambio.pe"
+              class="text-[#0B63FF] font-bold text-sm hover:underline transition">
+              operaciones@srcambio.pe
+            </a>
+          </div>
+
+        </div>
+
+        <!-- Mapa de UbicaciÃ³n GeogrÃ¡fica de la Oficina -->
+        <div class="rounded-3xl overflow-hidden shadow-lg border border-slate-200 h-[420px]">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3900.8!2d-77.0324!3d-12.1197!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105c8b5d35662b1%3A0x6e8f0c87d2c5e1a0!2sCalle%20Arias%20Schreiber%20165%2C%20Miraflores%2015074%2C%20Lima!5e0!3m2!1ses!2spe!4v1718000000000!5m2!1ses!2spe"
+            width="100%"
+            height="100%"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="UbicaciÃ³n de Cambia Altok - Cal. Arias Schreiber 165, Miraflores, Lima">
+          </iframe>
+        </div>
+
+
+
+      </div>
+    </div>
+
+    <section *ngIf="!isAyuda() && !isContacto()" class="py-0 bg-white relative overflow-hidden">
+
+      <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#0B63FF]/20 to-transparent">
+      </div>
+
+      <div class="absolute inset-0 pointer-events-none">
+        <div
+          class="absolute top-0 right-0 w-[500px] h-[500px] bg-gradient-to-bl from-[#0B63FF]/5 via-[#12D6EB]/3 to-transparent rounded-full -translate-y-1/2 translate-x-1/3">
+        </div>
+        <div
+          class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-gradient-to-tr from-[#12D6EB]/5 to-transparent rounded-full translate-y-1/2 -translate-x-1/3">
+        </div>
+      </div>
+
+      <div class="absolute top-8 left-[15%] w-1.5 h-1.5 bg-[#0B63FF]/20 rounded-full"></div>
+      <div class="absolute top-12 right-[20%] w-2 h-2 bg-[#12D6EB]/20 rounded-full"></div>
+      <div class="absolute bottom-8 left-[25%] w-1 h-1 bg-[#0B63FF]/30 rounded-full"></div>
+      <div class="absolute bottom-10 right-[30%] w-1.5 h-1.5 bg-[#12D6EB]/20 rounded-full"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 relative z-10">
+
+        <div class="p-12 sm:p-16 relative overflow-hidden ">
+
+          <div class="flex flex-col lg:flex-row items-center justify-between gap-12 relative z-10">
+
+            <div class="space-y-6 text-center lg:text-left max-w-xl">
+
+              <h4 class="text-3xl sm:text-4xl font-extrabold text-[#061B3D] font-display leading-snug">
+                Â¡Ãšnete a nuestra <span class="text-[#25D366]">Comunidad!</span>
+              </h4>
+              <p class="text-slate-600 font-light text-base leading-relaxed">
+                EntÃ©rate antes que nadie del tipo de cambio diario, cupones exclusivos y alertas del mercado en nuestro <span class="font-semibold text-[#25D366]">grupo de WhatsApp</span>.
+              </p>
+
+              <!-- Beneficios de la Comunidad de WhatsApp -->
+              <div class="flex flex-wrap gap-4 justify-center lg:justify-start pt-2">
+                <div class="flex items-center gap-2 text-sm text-slate-600">
+                  <div class="w-5 h-5 rounded-full bg-[#25D366]/15 flex items-center justify-center shrink-0">
+                    <svg class="w-3 h-3 text-[#25D366]" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                      stroke-width="2.5">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
+                    </svg>
+                  </div>
+                  Alertas en tiempo real
+                </div>
+                <div class="flex items-center gap-2 text-sm text-slate-600">
+                  <div class="w-5 h-5 rounded-full bg-[#25D366]/15 flex items-center justify-center shrink-0">
+                    <svg class="w-3 h-3 text-[#25D366]" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                      stroke-width="2.5">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9.568 3H5.25A2.25 2.25 0 003 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581a1.125 1.125 0 001.59 0l4.318-4.318a1.125 1.125 0 000-1.59l-9.58-9.58A2.25 2.25 0 009.568 3z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M6 6h.008v.008H6V6z" />
+                    </svg>
+                  </div>
+                  Cupones y promociones
+                </div>
+                <div class="flex items-center gap-2 text-sm text-slate-600">
+                  <div class="w-5 h-5 rounded-full bg-[#25D366]/15 flex items-center justify-center shrink-0">
+                    <svg class="w-3 h-3 text-[#25D366]" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                      stroke-width="2.5">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+                    </svg>
+                  </div>
+                  Sin spam, solo oportunidades
+                </div>
+              </div>
+            </div>
+
+            <div class="w-full max-w-md flex flex-col items-center space-y-4 mx-auto lg:mx-0 p-8 relative overflow-hidden">
+
+              <a href="https://chat.whatsapp.com/invite/altok-group" target="_blank" rel="noopener noreferrer"
+                class="bg-[#25D366] hover:bg-[#20ba5a] text-white px-8 py-4 rounded-xl text-sm font-bold uppercase tracking-wider transition-all duration-300 hover:shadow-lg hover:shadow-[#25D366]/25 hover:scale-[1.02] font-display flex items-center justify-center gap-3.5 w-full shadow-md">
+                <img src="assets/images/whatsapp_logo_transparent.png" alt="WhatsApp" class="w-7 h-7 object-contain shrink-0" />
+                Unirme al grupo de WhatsApp
+              </a>
+
+              <p class="text-center text-[10px] text-slate-400 font-light tracking-wide">
+                ðŸ”’ Grupo oficial. Ãšnete con un solo clic y sal cuando desees.
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Pie de PÃ¡gina (Footer) Principal del Sitio -->
+

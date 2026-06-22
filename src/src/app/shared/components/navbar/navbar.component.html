@@ -1,0 +1,102 @@
+<nav class="sticky top-0 z-50 bg-[#04142E]/95 backdrop-blur-md border-b border-white/10 text-white py-2.5 px-4 sm:px-6 lg:px-8 shadow-md">
+  <div class="max-w-7xl mx-auto flex items-center justify-between">
+
+    <!-- Logo -->
+    <a routerLink="/" class="flex items-center gap-2 cursor-pointer" (click)="closeMobileMenu()">
+      <img src="assets/images/altok-logo.png" alt="Cambia Altok Logo" class="h-10 w-auto object-contain rounded-md" />
+    </a>
+
+    <!-- Desktop Navigation -->
+    <div class="hidden lg:flex items-center gap-6 text-sm font-medium text-white/80">
+      @for (item of publicNavItems; track item.routerLink) {
+        <a
+          [routerLink]="item.routerLink"
+          routerLinkActive="text-altok-cyan font-semibold"
+          [routerLinkActiveOptions]="{ exact: item.routerLink === '/' }"
+          class="hover:text-altok-cyan transition duration-200 cursor-pointer text-sm font-medium text-left"
+        >
+          {{ item.label }}
+        </a>
+      }
+      
+      @if (isAuthenticated()) {
+        <div class="w-px h-5 bg-white/20 mx-2"></div>
+        @for (item of authenticatedNavItems(); track item.routerLink) {
+          <a
+            [routerLink]="item.routerLink"
+            routerLinkActive="text-altok-cyan font-semibold"
+            [routerLinkActiveOptions]="{ exact: item.routerLink === '/cliente' || item.routerLink === '/intermediario' || item.routerLink === '/admin' }"
+            class="hover:text-altok-cyan transition duration-200 cursor-pointer text-sm font-medium text-left"
+          >
+            {{ item.label }}
+          </a>
+        }
+      }
+    </div>
+
+    <!-- Auth Buttons (Desktop) -->
+    <div class="hidden lg:flex items-center gap-4 text-sm font-semibold">
+      @if (!isAuthenticated()) {
+        <a routerLink="/login" class="text-white/80 hover:text-altok-cyan transition duration-200 cursor-pointer font-semibold">Iniciar Sesión</a>
+        <a routerLink="/registro" class="bg-gradient-to-r from-altok-brand to-altok-cyan hover:from-altok-light hover:to-altok-brand text-white px-5 py-2.5 rounded-xl transition-all duration-300 shadow-md shadow-altok-brand/15 hover:shadow-lg hover:scale-[1.02] active:scale-[0.98] cursor-pointer font-semibold">Registro</a>
+      } @else {
+        <span class="text-white/60 font-medium px-2">{{ userName() }}</span>
+        <button (click)="logout()" class="text-red-400 hover:text-red-300 transition duration-200 cursor-pointer font-semibold bg-transparent border-none p-0">Salir</button>
+      }
+    </div>
+
+    <!-- Mobile Menu Button -->
+    <div class="flex lg:hidden">
+      <button (click)="toggleMobileMenu()" class="inline-flex items-center justify-center p-2 rounded-xl text-white/80 hover:text-white hover:bg-white/10 transition focus:outline-none">
+        <i [class]="mobileMenuOpen ? 'pi pi-times text-xl' : 'pi pi-bars text-xl'"></i>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Mobile Menu -->
+  @if (mobileMenuOpen) {
+    <div class="lg:hidden mt-4 pt-4 border-t border-white/10 space-y-4">
+      
+      <div class="flex flex-col gap-3.5 pl-2">
+        @for (item of publicNavItems; track item.routerLink) {
+          <a
+            [routerLink]="item.routerLink"
+            routerLinkActive="text-altok-cyan font-semibold"
+            [routerLinkActiveOptions]="{ exact: item.routerLink === '/' }"
+            class="text-left hover:text-altok-cyan transition text-sm py-1 font-medium text-white/80"
+            (click)="closeMobileMenu()"
+          >
+            {{ item.label }}
+          </a>
+        }
+
+        @if (isAuthenticated()) {
+          <div class="border-t border-white/10 my-2"></div>
+          @for (item of authenticatedNavItems(); track item.routerLink) {
+            <a
+              [routerLink]="item.routerLink"
+              routerLinkActive="text-altok-cyan font-semibold"
+              [routerLinkActiveOptions]="{ exact: item.routerLink === '/cliente' || item.routerLink === '/intermediario' || item.routerLink === '/admin' }"
+              class="text-left hover:text-altok-cyan transition text-sm py-1 font-medium text-white/80"
+              (click)="closeMobileMenu()"
+            >
+              {{ item.label }}
+            </a>
+          }
+        }
+      </div>
+
+      <div class="border-t border-white/10 pt-4 flex flex-col gap-3">
+        @if (!isAuthenticated()) {
+          <a routerLink="/login" (click)="closeMobileMenu()" class="text-center text-white/80 hover:text-altok-cyan transition text-sm py-2.5 font-semibold">Iniciar Sesión</a>
+          <a routerLink="/registro" (click)="closeMobileMenu()" class="text-center bg-gradient-to-r from-altok-brand to-altok-cyan hover:from-altok-light hover:to-altok-brand text-white py-2.5 rounded-xl font-bold transition duration-300">Registro</a>
+        } @else {
+          <div class="text-center text-white/60 text-sm py-1">{{ userName() }}</div>
+          <button (click)="logout()" class="text-center text-red-400 hover:text-red-300 transition text-sm py-2.5 font-semibold bg-transparent border-none cursor-pointer">Cerrar sesión</button>
+        }
+      </div>
+
+    </div>
+  }
+</nav>

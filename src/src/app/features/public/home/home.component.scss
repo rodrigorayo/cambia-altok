@@ -1,0 +1,220 @@
+:host {
+  display: block;
+}
+
+// Hero 3-column layout using plain CSS (bypasses Tailwind 4 issues)
+.hero-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 1280px;
+  margin: 0 auto;
+
+  @media (min-width: 768px) {
+    flex-direction: row;
+    gap: 1.25rem;
+    align-items: stretch;
+  }
+}
+
+.hero-text {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  @media (min-width: 768px) {
+    flex: 1.1;
+    text-align: left;
+  }
+
+  @media (min-width: 1024px) {
+    flex: 0 1 45%;
+  }
+}
+
+.hero-better-rate {
+  width: 100%;
+
+  @media (min-width: 768px) {
+    flex: 0.95;
+    min-width: 280px;
+    display: flex;
+    align-items: center;
+  }
+
+  @media (min-width: 1024px) {
+    flex: 0 1 25%;
+    min-width: 0;
+  }
+}
+
+.hero-title {
+  font-size: 1.75rem;
+  line-height: 1.2;
+
+  @media (min-width: 768px) {
+    font-size: 2rem;
+    line-height: 1.25;
+  }
+  @media (min-width: 1024px) {
+    font-size: 2.5rem;
+  }
+}
+
+.hero-calculator {
+  width: 100%;
+
+  @media (min-width: 768px) {
+    flex: 0.95;
+    min-width: 300px;
+    max-width: 390px;
+  }
+
+  @media (min-width: 1024px) {
+    flex: 0 1 30%;
+    min-width: 0;
+    max-width: none;
+  }
+}
+
+// Carousel
+.carousel-track {
+  position: relative;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+}
+
+.carousel-scroll {
+  display: flex;
+  gap: 0.75rem;
+
+  &:hover {
+    animation-play-state: paused;
+  }
+}
+
+.carousel-scroll-left {
+  animation: scrollLeft 20s linear infinite;
+}
+
+.carousel-scroll-right {
+  animation: scrollRight 25s linear infinite;
+}
+
+.carousel-item {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: #f9fafb;
+  border-radius: 0.5rem;
+  border: 1px solid #f3f4f6;
+  transition: border-color 0.2s;
+
+  &:hover {
+    border-color: #d1d5db;
+  }
+}
+
+.carousel-item-bo {
+  border-left: 3px solid #00A651;
+}
+
+.carousel-item-pe {
+  border-left: 3px solid #D91023;
+}
+
+// Animations
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scrollLeft {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes scrollRight {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+// Process section
+.process-title {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #1e3a5f;
+  margin-bottom: 0.25rem;
+}
+
+.process-subtitle {
+  text-align: center;
+  font-size: 0.875rem;
+  color: #64748b;
+  margin-bottom: 2.5rem;
+}
+
+.process-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.process-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-radius: 0.75rem;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  transition: all 0.3s ease;
+
+  &:hover {
+    border-color: #1e3a5f;
+    box-shadow: 0 4px 12px rgba(30, 58, 95, 0.08);
+    transform: translateX(4px);
+  }
+}
+
+.process-step-number {
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1e3a5f, #2e5a8f);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+
+.process-step-content {
+  h3 {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 0.25rem;
+  }
+
+  p {
+    font-size: 0.8rem;
+    color: #64748b;
+    line-height: 1.5;
+    margin: 0;
+  }
+}

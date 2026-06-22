@@ -1,0 +1,29 @@
+<div class="min-h-screen bg-[#04142E] bg-gradient-to-br from-[#04142E] via-[#061B3D] to-[#04142E] flex flex-col justify-center items-center p-4 relative overflow-hidden font-sans">
+  <!-- Background decoration -->
+  <div class="absolute inset-0 pointer-events-none opacity-[0.03]" style="background-image: linear-gradient(rgba(255,255,255,1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,1) 1px, transparent 1px); background-size: 48px 48px;"></div>
+  <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-[#0B63FF]/10 rounded-full blur-[120px] pointer-events-none"></div>
+  <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-[#12D6EB]/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+  <!-- Content -->
+  <div class="relative z-10 w-full max-w-md">
+    <!-- Logo -->
+    <div class="flex justify-center mb-8">
+      <a routerLink="/" class="cursor-pointer" aria-label="Ir al inicio">
+        <img src="assets/images/altok-logo.png" alt="Cambia Altok Logo" class="h-14 w-auto object-contain rounded-md shadow-lg shadow-black/20" />
+      </a>
+    </div>
+
+    <!-- Card -->
+    <div class="bg-white rounded-3xl shadow-2xl p-6 sm:p-8 relative overflow-hidden border border-white/20">
+      <router-outlet></router-outlet>
+    </div>
+
+    <!-- Footer link -->
+    <div class="mt-8 text-center">
+      <a routerLink="/" class="inline-flex items-center gap-2 text-white/60 hover:text-white transition duration-200 text-sm font-medium cursor-pointer">
+        <i class="pi pi-arrow-left"></i>
+        Volver al inicio
+      </a>
+    </div>
+  </div>
+</div>

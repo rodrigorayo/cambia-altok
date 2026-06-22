@@ -1,0 +1,57 @@
+.stepper-container {
+  width: 100%;
+  padding: 1rem 0;
+}
+
+// Denied state styling
+.stepper-denied {
+  :host ::ng-deep .cambia-stepper {
+    .p-steps-item {
+      .p-steps-item-number {
+        background-color: #ef4444;
+        border-color: #ef4444;
+        color: #ffffff;
+      }
+
+      .p-steps-item-label {
+        color: #6b7280;
+      }
+    }
+  }
+}
+
+.denied-message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 0.5rem;
+  color: #ef4444;
+  font-weight: 500;
+
+  i {
+    font-size: 1.25rem;
+  }
+}
+
+// Custom stepper styles
+:host ::ng-deep .cambia-stepper {
+  .p-steps-item {
+    &.p-steps-item-active {
+      .p-steps-item-number {
+        background-color: #1e3a5f;
+        border-color: #1e3a5f;
+        color: #ffffff;
+      }
+
+      .p-steps-item-label {
+        color: #1e3a5f;
+        font-weight: 600;
+      }
+    }
+  }
+}
