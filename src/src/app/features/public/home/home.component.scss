@@ -22,7 +22,7 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
 
   @media (min-width: 768px) {
     flex: 1.1;
@@ -41,7 +41,8 @@
     flex: 0.95;
     min-width: 280px;
     display: flex;
-    align-items: center;
+    align-items: flex-end;
+    transform: translateX(-88px);
   }
 
   @media (min-width: 1024px) {
@@ -69,7 +70,7 @@
   @media (min-width: 768px) {
     flex: 0.95;
     min-width: 300px;
-    max-width: 390px;
+    max-width: 710px;
   }
 
   @media (min-width: 1024px) {
@@ -218,3 +219,5 @@
     margin: 0;
   }
 }
+
+

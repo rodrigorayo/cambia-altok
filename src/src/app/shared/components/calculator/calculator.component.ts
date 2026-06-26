@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal, input } from '@angular/core';
+import { Component, computed, inject, signal, input, output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { catchError, finalize, of } from 'rxjs';
@@ -19,6 +19,7 @@ interface CurrencyOption {
 })
 export class CalculatorComponent {
   readonly theme = input<'light' | 'dark'>('dark');
+  readonly currencyChange = output<'BOB_TO_PEN' | 'PEN_TO_BOB'>();
   private readonly rateService = inject(RateService);
   private readonly couponService = inject(CouponService);
 
@@ -90,6 +91,7 @@ export class CalculatorComponent {
     const current = this.selectedCurrency();
     const next = current.value === 'BOB' ? this.currencyOptions[1] : this.currencyOptions[0];
     this.selectedCurrency.set(next);
+    this.currencyChange.emit(next.value === 'BOB' ? 'BOB_TO_PEN' : 'PEN_TO_BOB');
   }
 
   onSwapClick(): void {

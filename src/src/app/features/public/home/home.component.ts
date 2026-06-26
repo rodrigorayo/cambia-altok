@@ -106,13 +106,22 @@ export class HomeComponent implements OnInit, OnDestroy {
     { name: 'Sofia Montes', stars: 5, text: 'Cambio mis fondos de forma frecuente aquí. Lo que más me gusta es la seguridad y la rapidez. La transferencia llega en minutos y la cotización es inmejorable.', gender: 'female' }
   ];
 
+  visibleTestimonials = computed(() => {
+    const idx = this.activeTestimonialIndex();
+    return [
+      { ...this.testimonials[idx], index: idx, isActive: true },
+      { ...this.testimonials[(idx + 1) % 5], index: (idx + 1) % 5, isActive: false },
+      { ...this.testimonials[(idx + 2) % 5], index: (idx + 2) % 5, isActive: false }
+    ];
+  });
+
   nextTestimonial() {
-    const nextIdx = (this.activeTestimonialIndex() + 1) % this.testimonials.length;
+    const nextIdx = (this.activeTestimonialIndex() + 1) % 5;
     this.activeTestimonialIndex.set(nextIdx);
   }
 
   prevTestimonial() {
-    const prevIdx = (this.activeTestimonialIndex() - 1 + this.testimonials.length) % this.testimonials.length;
+    const prevIdx = (this.activeTestimonialIndex() - 1 + 5) % 5;
     this.activeTestimonialIndex.set(prevIdx);
   }
 

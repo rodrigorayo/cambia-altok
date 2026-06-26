@@ -38,6 +38,11 @@
 /* PrimeFlex */
 @import 'primeflex/primeflex.css';
 
+/* Resolve Tailwind and PrimeFlex grid clash */
+.grid {
+  display: grid !important;
+}
+
 body {
   font-family: var(--font-sans);
 }
