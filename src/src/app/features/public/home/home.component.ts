@@ -6,6 +6,11 @@ import { CalculatorComponent } from '../../../shared/components/calculator/calcu
 import { BetterRateUploadComponent } from '../../../shared/components/better-rate-upload/better-rate-upload.component';
 import { MOCK_BANKS } from '../../../core/mock-data/banks.mock';
 import { Bank } from '../../../core/models/bank.model';
+import { ReferralBannerComponent } from '../../../shared/components/referral-banner/referral-banner';
+import { AboutUs } from '../../../shared/components/about-us/about-us';
+import { HowItWorks } from '../../../shared/components/how-it-works/how-it-works';
+import { WhyUs } from '../../../shared/components/why-us/why-us';
+import { TrustNumbers } from '../../../shared/components/trust-numbers/trust-numbers';
 
 interface Testimonial {
   name: string;
@@ -17,7 +22,7 @@ interface Testimonial {
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, RouterModule, CalculatorComponent, BetterRateUploadComponent],
+  imports: [CommonModule, RouterModule, CalculatorComponent, BetterRateUploadComponent, ReferralBannerComponent, AboutUs, HowItWorks, WhyUs, TrustNumbers],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
 })
