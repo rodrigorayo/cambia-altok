@@ -1,4 +1,5 @@
-<div id="como-funciona" class="space-y-12 sm:space-y-16 scroll-mt-24">
+<div id="como-funciona" class="space-y-20 sm:space-y-32 scroll-mt-24 pt-8">
+  <!-- CABECERA -->
   <div class="text-center space-y-3">
     <h2 class="text-3xl sm:text-5xl font-black text-[#04142E] font-display tracking-tight leading-tight">
       ¿Cómo usar <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#0B63FF] to-[#12D6EB]">Cambia Altok</span>?
@@ -9,109 +10,182 @@
     <div class="w-20 h-1.5 bg-gradient-to-r from-[#0B63FF] to-[#12D6EB] mx-auto rounded-full mt-4"></div>
   </div>
 
-  <div class="relative max-w-6xl mx-auto pt-8">
-    <svg class="absolute inset-x-0 top-0 w-full h-[280px] hidden md:block pointer-events-none z-0"
-      viewBox="0 0 1000 280" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M 166.6,88 L 500,192 L 833.3,88" stroke="#0B63FF" stroke-width="2.5" stroke-dasharray="8 6"
-        stroke-linecap="round" opacity="0.25" vector-effect="non-scaling-stroke" />
-    </svg>
-
-    <div class="absolute left-1/2 top-22 bottom-44 w-0.5 -translate-x-1/2 border-l-2 border-dashed border-slate-200 block md:hidden z-0"></div>
-
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-16 md:gap-10 relative z-10">
-      
-      <!-- Paso 1 -->
-      <div class="flex flex-col items-center text-center justify-start gap-5 h-auto md:h-[280px] relative group">
-        <div class="w-44 h-44 rounded-full bg-white border border-slate-100/80 flex items-center justify-center relative shadow-lg shadow-slate-100/70 group-hover:shadow-xl group-hover:scale-105 group-hover:border-[#0B63FF]/20 transition-all duration-300 z-10 shrink-0">
-          <span class="absolute -top-1 -left-1 w-10 h-10 rounded-full bg-[#0b63ff] text-white flex items-center justify-center font-bold text-base border-2 border-white shadow-sm font-display select-none">1</span>
-          <svg class="w-36 h-36" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="50" cy="50" r="40" fill="url(#gradStep1)" opacity="0.06" />
-            <rect x="32" y="16" width="36" height="68" rx="6" fill="#04142E" stroke="#0B63FF" stroke-width="3" />
-            <rect x="37" y="22" width="26" height="12" rx="2" fill="#0B63FF" fill-opacity="0.25" stroke="#12D6EB" stroke-width="2" />
-            <text x="59" y="31" font-family="Outfit" font-size="10" font-weight="950" fill="#12D6EB" text-anchor="end">1,487</text>
-            <rect x="37" y="38" width="6" height="6" rx="1.5" fill="#12D6EB" opacity="0.9" />
-            <rect x="47" y="38" width="6" height="6" rx="1.5" fill="#12D6EB" opacity="0.9" />
-            <rect x="57" y="38" width="6" height="6" rx="1.5" fill="#0B63FF" />
-            <rect x="37" y="48" width="6" height="6" rx="1.5" fill="#ffffff" opacity="0.25" />
-            <rect x="47" y="48" width="6" height="6" rx="1.5" fill="#ffffff" opacity="0.25" />
-            <rect x="57" y="48" width="6" height="6" rx="1.5" fill="#ffffff" opacity="0.25" />
-            <rect x="37" y="58" width="6" height="6" rx="1.5" fill="#ffffff" opacity="0.25" />
-            <rect x="47" y="58" width="6" height="6" rx="1.5" fill="#ffffff" opacity="0.25" />
-            <rect x="57" y="58" width="6" height="6" rx="1.5" fill="#ffffff" opacity="0.25" />
-            <rect x="37" y="68" width="6" height="6" rx="1.5" fill="#ffffff" opacity="0.25" />
-            <rect x="47" y="68" width="16" height="6" rx="1.5" fill="#12D6EB" />
-            <circle cx="22" cy="30" r="13" fill="#04142E" stroke="#12D6EB" stroke-width="2.5" />
-            <text x="22" y="34" font-family="Outfit" font-size="10" font-weight="950" fill="#12D6EB" text-anchor="middle">S/.</text>
-            <circle cx="78" cy="68" r="13" fill="#04142E" stroke="#0B63FF" stroke-width="2.5" />
-            <text x="78" y="73" font-family="Outfit" font-size="12" font-weight="950" fill="#12D6EB" text-anchor="middle">$</text>
-            <defs>
-              <linearGradient id="gradStep1" x1="0" y1="0" x2="100" y2="100">
-                <stop offset="0%" stop-color="#0B63FF" />
-                <stop offset="100%" stop-color="#12D6EB" />
-              </linearGradient>
-            </defs>
-          </svg>
-        </div>
-        <div class="space-y-2">
-          <h3 class="font-extrabold text-[#04142E] font-display text-2xl group-hover:text-[#0B63FF] transition duration-200">Cotiza</h3>
-          <p class="text-sm sm:text-base text-slate-500 leading-relaxed font-light max-w-[260px] mx-auto">
-            Usa nuestra calculadora para saber cuánto valdrá tu dinero al cambiarlo.
-          </p>
+  <!-- LISTA DE PASOS ALTERNADOS -->
+  <div class="space-y-16 sm:space-y-24 max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+    
+    <!-- PASO 1: COTIZA -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+      <!-- TEXTO (IZQUIERDA) -->
+      <div class="space-y-6 text-left">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#0B63FF]/10 text-[#0B63FF] uppercase tracking-wider">
+          Paso 01
+        </span>
+        <h3 class="text-3xl sm:text-4xl font-extrabold text-[#04142E] font-display leading-tight">
+          Cotiza tu cambio de divisas
+        </h3>
+        <p class="text-slate-600 text-base sm:text-lg font-light leading-relaxed">
+          Usa nuestra calculadora integrada para saber exactamente cuánto valdrá tu dinero al cambiarlo. Obtenemos las mejores tasas del mercado de manera transparente y sin cargos sorpresa.
+        </p>
+        <ul class="space-y-3 text-slate-700 font-medium">
+          <li class="flex items-center gap-3">
+            <span class="w-5 h-5 rounded-full bg-[#0B63FF]/10 text-[#0B63FF] flex items-center justify-center text-xs">✓</span>
+            Cotizaciones actualizadas al instante
+          </li>
+          <li class="flex items-center gap-3">
+            <span class="w-5 h-5 rounded-full bg-[#0B63FF]/10 text-[#0B63FF] flex items-center justify-center text-xs">✓</span>
+            Sin cargos ni comisiones ocultas
+          </li>
+        </ul>
+      </div>
+      <!-- COMPONENTE MOCKUP (DERECHA) -->
+      <div class="flex justify-center">
+        <div class="w-full max-w-md bg-gradient-to-tr from-[#0B63FF]/10 to-[#12D6EB]/5 rounded-[2.5rem] p-8 border border-white flex items-center justify-center shadow-xl shadow-slate-100/40">
+          <!-- Mini Calculator Mockup -->
+          <div class="bg-white rounded-3xl p-5 shadow-2xl border border-slate-100 w-full max-w-[320px] space-y-4">
+            <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">Cotización sugerida</div>
+            <!-- Input Box 1 -->
+            <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-100 flex items-center justify-between">
+              <div class="flex flex-col">
+                <span class="text-[10px] text-slate-400 font-bold uppercase">Tú Envías</span>
+                <span class="text-xl font-extrabold text-slate-800">1,000.00</span>
+              </div>
+              <div class="flex items-center gap-2 bg-white px-2.5 py-1 rounded-xl shadow-sm border border-slate-100">
+                <span class="text-sm font-bold text-slate-700">PEN</span>
+              </div>
+            </div>
+            <!-- Swap Divider -->
+            <div class="flex justify-center -my-2 relative z-10">
+              <div class="w-8 h-8 rounded-full bg-[#0B63FF] text-white flex items-center justify-center shadow-md">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                </svg>
+              </div>
+            </div>
+            <!-- Input Box 2 -->
+            <div class="bg-[#061B3D] text-white rounded-2xl p-3.5 border border-slate-900/10 flex items-center justify-between">
+              <div class="flex flex-col">
+                <span class="text-[10px] text-slate-400 font-bold uppercase">Tú Recibes</span>
+                <span class="text-xl font-extrabold text-[#12D6EB]">1,850.00</span>
+              </div>
+              <div class="flex items-center gap-2 bg-white/10 px-2.5 py-1 rounded-xl border border-white/10">
+                <span class="text-sm font-bold text-white">BOB</span>
+              </div>
+            </div>
+            <div class="text-center text-xs text-slate-500 font-medium">Tasa preferencial aplicada: 1 PEN = 1.85 BOB</div>
+          </div>
         </div>
       </div>
-
-      <!-- Paso 2 -->
-      <div class="flex flex-col md:flex-col-reverse items-center text-center justify-start gap-5 h-auto md:h-[280px] relative group">
-        <div class="w-44 h-44 rounded-full bg-white border border-slate-100/80 flex items-center justify-center relative shadow-lg shadow-slate-100/70 group-hover:shadow-xl group-hover:scale-105 group-hover:border-[#0B63FF]/20 transition-all duration-300 z-10 shrink-0">
-          <span class="absolute -top-1 -left-1 w-10 h-10 rounded-full bg-[#0b63ff] text-white flex items-center justify-center font-bold text-base border-2 border-white shadow-sm font-display select-none">2</span>
-          <svg class="w-36 h-36" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="50" cy="50" r="40" fill="url(#gradStep1)" opacity="0.06" />
-            <rect x="32" y="14" width="36" height="70" rx="7" fill="#04142E" stroke="#0B63FF" stroke-width="3" />
-            <line x1="45" y1="19" x2="55" y2="19" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.4" />
-            <circle cx="50" cy="44" r="13" fill="#12D6EB" fill-opacity="0.2" stroke="#12D6EB" stroke-width="2" />
-            <path d="M45.5 44L48.5 47L54.5 41" stroke="#0B63FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M22 30C24 22 28 18 34 18" stroke="#12D6EB" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 2" />
-            <path d="M76 68C76 76 72 80 66 80" stroke="#12D6EB" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 2" />
-            <g transform="translate(18, 56)">
-              <path d="M0 0H26V22L21.5 20L17 22L12.5 20L8 22L3.5 20L0 22V0Z" fill="#12D6EB" stroke="#04142E" stroke-width="2" />
-              <line x1="4" y1="5" x2="22" y2="5" stroke="#04142E" stroke-width="2" stroke-linecap="round" />
-              <line x1="4" y1="10" x2="18" y2="10" stroke="#04142E" stroke-width="2" stroke-linecap="round" />
-              <text x="13" y="16" font-family="Outfit" font-size="6" font-weight="950" fill="#04142E" text-anchor="middle">VCH</text>
-            </g>
-          </svg>
-        </div>
-        <div class="space-y-2">
-          <h3 class="font-extrabold text-[#04142E] font-display text-2xl group-hover:text-[#0B63FF] transition duration-200">Transfiere</h3>
-          <p class="text-sm sm:text-base text-slate-500 leading-relaxed font-light max-w-[260px] mx-auto">
-            Deposítanos el dinero desde tu banco y guarda el voucher.
-          </p>
-        </div>
-      </div>
-
-      <!-- Paso 3 -->
-      <div class="flex flex-col items-center text-center justify-start gap-5 h-auto md:h-[280px] relative group">
-        <div class="w-44 h-44 rounded-full bg-white border border-slate-100/80 flex items-center justify-center relative shadow-lg shadow-slate-100/70 group-hover:shadow-xl group-hover:scale-105 group-hover:border-[#0B63FF]/20 transition-all duration-300 z-10 shrink-0">
-          <span class="absolute -top-1 -left-1 w-10 h-10 rounded-full bg-[#0b63ff] text-white flex items-center justify-center font-bold text-base border-2 border-white shadow-sm font-display select-none">3</span>
-          <svg class="w-36 h-36" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="50" cy="50" r="38" fill="#12D6EB" fill-opacity="0.06" />
-            <rect x="28" y="20" width="28" height="50" rx="3.5" fill="#0B63FF" stroke="#04142E" stroke-width="2" transform="rotate(-15 42 45)" />
-            <rect x="33" y="22" width="28" height="50" rx="3.5" fill="#12D6EB" stroke="#04142E" stroke-width="2" transform="rotate(10 47 47)" />
-            <rect x="36" y="25" width="28" height="50" rx="3.5" fill="#90CAF9" stroke="#04142E" stroke-width="2" />
-            <circle cx="50" cy="50" r="9" fill="#04142E" stroke="#12D6EB" stroke-width="2" />
-            <text x="50" y="54" font-family="Outfit" font-size="13" font-weight="950" fill="#12D6EB" text-anchor="middle">$</text>
-            <path d="M14 40H22M12 46H20M15 52H22" stroke="#12D6EB" stroke-width="2.5" stroke-linecap="round" />
-            <circle cx="78" cy="32" r="7" fill="#04142E" stroke="#12D6EB" stroke-width="2" />
-            <circle cx="76" cy="62" r="6" fill="#04142E" stroke="#0B63FF" stroke-width="2" />
-          </svg>
-        </div>
-        <div class="space-y-2">
-          <h3 class="font-extrabold text-[#04142E] font-display text-2xl group-hover:text-[#0B63FF] transition duration-200">Recibe</h3>
-          <p class="text-sm sm:text-base text-slate-500 leading-relaxed font-light max-w-[260px] mx-auto">
-            Enviaremos tu cambio a cualquier banco en un estimado de 15 minutos (Aplican T&C).
-          </p>
-        </div>
-      </div>
-
     </div>
+
+    <!-- PASO 2: TRANSFIERE -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+      <!-- COMPONENTE MOCKUP (IZQUIERDA - EN MÓVIL SE MUESTRA ARRIBA POR FLEXBOX) -->
+      <div class="flex justify-center order-last lg:order-first">
+        <div class="w-full max-w-md bg-gradient-to-tr from-[#12D6EB]/10 to-[#0B63FF]/5 rounded-[2.5rem] p-8 border border-white flex items-center justify-center shadow-xl shadow-slate-100/40">
+          <!-- Secure Transfer Mockup -->
+          <div class="bg-white rounded-3xl p-5 shadow-2xl border border-slate-100 w-full max-w-[320px] space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-slate-600">Canal Seguro SBS</span>
+              </div>
+            </div>
+            <div class="space-y-3">
+              <div class="p-3 bg-slate-50 rounded-2xl border border-slate-100 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-sm border border-slate-100 text-xs font-black text-blue-900">BCP</div>
+                  <div class="flex flex-col">
+                    <span class="text-xs font-bold text-slate-800">Cta. Corriente Soles</span>
+                    <span class="text-[10px] text-slate-500">191-9482710-0-22</span>
+                  </div>
+                </div>
+              </div>
+              <div class="p-3 bg-slate-50 rounded-2xl border border-slate-100 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-sm border border-slate-100 text-xs font-black text-blue-600 font-display">BBVA</div>
+                  <div class="flex flex-col">
+                    <span class="text-xs font-bold text-slate-800">Cta. Corriente Soles</span>
+                    <span class="text-[10px] text-slate-500">0011-0321-0100049281</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="bg-[#12D6EB]/10 text-[#0B63FF] font-bold text-xs p-3 rounded-2xl border border-[#12D6EB]/20 text-center flex items-center justify-center gap-2">
+              <span>📎</span> Sube tu captura o voucher de depósito
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- TEXTO (DERECHA) -->
+      <div class="space-y-6 text-left">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#12D6EB]/10 text-[#12D6EB] uppercase tracking-wider">
+          Paso 02
+        </span>
+        <h3 class="text-3xl sm:text-4xl font-extrabold text-[#04142E] font-display leading-tight">
+          Realiza la transferencia
+        </h3>
+        <p class="text-slate-600 text-base sm:text-lg font-light leading-relaxed">
+          Deposítanos el dinero desde la aplicación o web de tu banco preferido hacia nuestras cuentas y guarda el voucher. Operas seguro bajo tus propios canales bancarios y sin riesgos.
+        </p>
+        <ul class="space-y-3 text-slate-700 font-medium">
+          <li class="flex items-center gap-3">
+            <span class="w-5 h-5 rounded-full bg-[#12D6EB]/10 text-[#12D6EB] flex items-center justify-center text-xs">✓</span>
+            Cuentas en los principales bancos de Perú y Bolivia
+          </li>
+          <li class="flex items-center gap-3">
+            <span class="w-5 h-5 rounded-full bg-[#12D6EB]/10 text-[#12D6EB] flex items-center justify-center text-xs">✓</span>
+            Tus datos encriptados bajo altos estándares de seguridad
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- PASO 3: RECIBE -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+      <!-- TEXTO (IZQUIERDA) -->
+      <div class="space-y-6 text-left">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#0B63FF]/10 text-[#0B63FF] uppercase tracking-wider">
+          Paso 03
+        </span>
+        <h3 class="text-3xl sm:text-4xl font-extrabold text-[#04142E] font-display leading-tight">
+          Recibe tu dinero en minutos
+        </h3>
+        <p class="text-slate-600 text-base sm:text-lg font-light leading-relaxed">
+          Enviaremos tu cambio a cualquier banco de destino en un estimado de 15 minutos. Recibirás tu dinero rápido, seguro y con la confirmación de la transferencia directamente en tu cuenta.
+        </p>
+        <ul class="space-y-3 text-slate-700 font-medium">
+          <li class="flex items-center gap-3">
+            <span class="w-5 h-5 rounded-full bg-[#0B63FF]/10 text-[#0B63FF] flex items-center justify-center text-xs">✓</span>
+            Tiempo de procesamiento promedio de 15 minutos
+          </li>
+          <li class="flex items-center gap-3">
+            <span class="w-5 h-5 rounded-full bg-[#0B63FF]/10 text-[#0B63FF] flex items-center justify-center text-xs">✓</span>
+            Alertas y soporte en tiempo real
+          </li>
+        </ul>
+      </div>
+      <!-- COMPONENTE MOCKUP (DERECHA) -->
+      <div class="flex justify-center">
+        <div class="w-full max-w-md bg-gradient-to-tr from-[#0B63FF]/10 to-[#12D6EB]/5 rounded-[2.5rem] p-8 border border-white flex items-center justify-center shadow-xl shadow-slate-100/40">
+          <!-- Transfer Completed Mockup -->
+          <div class="bg-white rounded-3xl p-6 shadow-2xl border border-slate-100 w-full max-w-[320px] text-center space-y-4">
+            <div class="w-16 h-16 bg-emerald-500/10 rounded-full flex items-center justify-center mx-auto text-emerald-500 text-3xl">
+              ✓
+            </div>
+            <div class="space-y-1">
+              <h4 class="text-lg font-extrabold text-slate-800">¡Depósito Enviado!</h4>
+              <p class="text-xs text-slate-400">Tu cambio se procesó con éxito</p>
+            </div>
+            <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100 space-y-1">
+              <div class="text-[10px] font-bold text-slate-400 uppercase">Monto Transferido</div>
+              <div class="text-xl font-black text-slate-800">1,850.00 BOB</div>
+            </div>
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-600">
+              ⚡ Liquidado en 12 Minutos
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
   </div>
 </div>
