@@ -546,7 +546,7 @@
               <rect x="1" width="1" height="2" fill="#fff" />
               <rect x="2" width="1" height="2" fill="#d91414" />
             </svg>
-            <span>Bancos PerÃº</span>
+            <span class="whitespace-nowrap">Bancos PerÃº</span>
           </div>
           <div class="flex flex-wrap lg:flex-nowrap items-center justify-start gap-3 mt-0.5 w-full lg:w-auto">
             <div
@@ -645,7 +645,7 @@
               <rect y="0.66" width="3" height="0.68" fill="#F4E42A" />
               <rect y="1.34" width="3" height="0.66" fill="#0E8A1E" />
             </svg>
-            <span>Bancos Bolivia</span>
+            <span class="whitespace-nowrap">Bancos Bolivia</span>
           </div>
           <div
             class="flex flex-wrap lg:flex-nowrap items-center justify-start lg:justify-end gap-3 mt-0.5 w-full lg:w-auto">
@@ -665,11 +665,12 @@
         </div>
 
       </div>
-    </section>
 
-      <div class="mt-8">
+      <!-- Banner de referidos dentro del mismo contenedor de ancho que los bancos -->
+      <div class="mt-6">
         <app-referral-banner></app-referral-banner>
       </div>
+    </section>
     <div *ngIf="isPersonas() && !isPromociones() && !isAyuda() && !isContacto()">
       <!-- Componentes modularizados de la vista Personas -->
       <section class="py-16 sm:py-20 bg-gradient-to-b from-slate-50/50 to-white mt-8 sm:mt-12 lg:mt-16 border-t border-slate-100 relative overflow-hidden">
