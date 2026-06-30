@@ -532,8 +532,8 @@
 
 
     <!-- Listado de Bancos Disponibles para Cuentas Personales -->
-    <section *ngIf="!isAyuda() && !isContacto() && isPersonas()"
-      class="relative z-20 -mt-2 sm:-mt-4 lg:-mt-6 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+    <div *ngIf="!isAyuda() && !isContacto() && isPersonas()" class="bg-white py-10 border-t border-slate-100">
+      <section class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
 
       <div
         class="bg-white rounded-2xl shadow-xl border border-slate-100 py-3.5 px-6 lg:px-8 flex flex-col lg:flex-row items-center gap-4 lg:gap-3 justify-between relative z-20">
@@ -671,6 +671,7 @@
         <app-referral-banner></app-referral-banner>
       </div>
     </section>
+    </div>
     <div *ngIf="isPersonas() && !isPromociones() && !isAyuda() && !isContacto()">
       <!-- Componentes modularizados de la vista Personas -->
       <section class="py-16 sm:py-20 bg-gradient-to-b from-slate-50/50 to-white mt-8 sm:mt-12 lg:mt-16 border-t border-slate-100 relative overflow-hidden">
