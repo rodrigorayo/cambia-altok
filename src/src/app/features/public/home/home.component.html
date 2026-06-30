@@ -30,11 +30,13 @@
       <div class="max-w-7xl mx-auto relative z-20">
 
         <div *ngIf="isPersonas() && !isPromociones()"
-          class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-start animate-fade-in">
+          class="hero-container items-start animate-fade-in">
 
-          <div class="lg:col-span-7 space-y-6 lg:space-y-8 relative order-2 lg:order-1 flex flex-col items-start">
+          <!-- Columna 1: Presentación (45% / hero-text) -->
+          <div class="hero-text space-y-6 lg:space-y-8 relative order-1">
 
-            <div class="w-full flex justify-center lg:justify-center lg:-translate-x-28 lg:-translate-y-4 my-2">
+            <!-- Switch de Personas / Empresas (alineado a la izquierda en desktop, centrado en móvil) -->
+            <div class="w-full flex justify-center lg:justify-start my-2">
               <div
                 class="inline-flex bg-white/10 p-1 rounded-full border border-white/10 backdrop-blur-sm shadow-lg animate-fade-in">
                 <button
@@ -52,6 +54,7 @@
               </div>
             </div>
 
+            <!-- Título Principal -->
             <div class="max-w-[540px] space-y-4 lg:space-y-6">
               <h1
                 class="text-2xl sm:text-3xl lg:text-5xl xl:text-6xl font-extrabold tracking-tight leading-tight text-white font-display">
@@ -61,30 +64,24 @@
               </h1>
             </div>
 
-            <div class="w-full flex flex-col md:flex-row items-center md:items-start gap-4 lg:gap-8 mt-6 relative z-20">
-
-              <div class="flex items-center gap-6 w-full max-w-[280px] shrink-0 mx-auto md:mx-0 text-left">
-                
-                <div class="flex-1 flex flex-col justify-center animate-fade-in">
-                  <span class="text-xl sm:text-2xl font-black text-white font-display tracking-tight leading-none">+ 5K</span>
-                  <span class="text-[9px] sm:text-[10px] text-white/60 font-semibold tracking-wide leading-tight mt-1">Operaciones realizadas</span>
-                </div>
-
-                <div class="w-px h-10 bg-white/20 self-center shrink-0"></div>
-
-                <div class="flex-1 flex flex-col justify-center animate-fade-in">
-                  <span class="text-xl sm:text-2xl font-black text-white font-display tracking-tight leading-none">+ 2K</span>
-                  <span class="text-[9px] sm:text-[10px] text-white/60 font-semibold tracking-wide leading-tight mt-1">Usuarios registrados</span>
-                </div>
-
+            <!-- Stats -->
+            <div class="flex items-center gap-6 w-full max-w-[280px] shrink-0 mx-auto lg:mx-0 text-left mt-6">
+              
+              <div class="flex-1 flex flex-col justify-center animate-fade-in">
+                <span class="text-xl sm:text-2xl font-black text-white font-display tracking-tight leading-none">+ 5K</span>
+                <span class="text-[9px] sm:text-[10px] text-white/60 font-semibold tracking-wide leading-tight mt-1">Operaciones realizadas</span>
               </div>
 
-              <div class="max-w-[280px] w-full mx-auto md:mx-0 lg:translate-x-4 lg:-translate-y-4 xl:translate-x-8 xl:-translate-y-8 relative z-20">
-                <app-better-rate-upload></app-better-rate-upload>
+              <div class="w-px h-10 bg-white/20 self-center shrink-0"></div>
+
+              <div class="flex-1 flex flex-col justify-center animate-fade-in">
+                <span class="text-xl sm:text-2xl font-black text-white font-display tracking-tight leading-none">+ 2K</span>
+                <span class="text-[9px] sm:text-[10px] text-white/60 font-semibold tracking-wide leading-tight mt-1">Usuarios registrados</span>
               </div>
 
             </div>
 
+            <!-- Animaciones billetes móvil -->
             <div class="lg:hidden relative w-full h-48 z-10 pointer-events-none select-none overflow-hidden my-4">
 
               <div
@@ -109,18 +106,26 @@
 
           </div>
 
-          <div class="lg:col-span-5 relative order-1 lg:order-2">
+          <!-- Columna 2: Cotización Mejorada (25% / hero-better-rate) -->
+          <div class="hero-better-rate relative order-2 flex flex-col items-center lg:items-start justify-center lg:justify-end">
+            <div class="w-full max-w-[280px] mx-auto lg:mx-0">
+              <app-better-rate-upload></app-better-rate-upload>
+            </div>
+          </div>
 
-            <div class="relative p-3 lg:p-4 w-full max-w-[360px] mx-auto lg:mr-0 lg:ml-auto lg:translate-x-12 xl:translate-x-20 lg:-mt-16 xl:-mt-20 bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl shadow-xl">
+          <!-- Columna 3: Calculadora (30% / hero-calculator) -->
+          <div class="hero-calculator relative order-3">
+            <div class="relative p-3 lg:p-4 w-full max-w-[360px] mx-auto lg:mr-0 lg:ml-auto bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl shadow-xl">
               <app-calculator></app-calculator>
             </div>
           </div>
+
         </div>
         <!-- Contenido Principal -->
         <div *ngIf="!isPersonas() && !isPromociones()"
           class="grid lg:grid-cols-12 gap-8 lg:gap-8 items-center max-w-7xl mx-auto w-full px-4 lg:px-8 relative z-10 animate-fade-in">
           <div class="lg:col-span-7 flex flex-col order-2 lg:order-1 pt-8 lg:pt-0">
-            <div class="w-full flex justify-center lg:justify-center lg:-translate-x-28 lg:-translate-y-4 my-2">
+            <div class="w-full flex justify-center lg:justify-start my-2">
               <div
                 class="inline-flex bg-white/10 p-1 rounded-full border border-white/10 backdrop-blur-sm shadow-lg animate-fade-in">
                 <button
