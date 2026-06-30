@@ -1,16 +1,16 @@
-<div class="bg-white/5 backdrop-blur-md text-white rounded-2xl shadow-xl border border-white/10 p-4 sm:p-5 w-full text-center flex flex-col items-center">
-  <h3 class="text-xs sm:text-sm font-extrabold text-white font-display leading-snug text-center">
+<div class="bg-white/5 backdrop-blur-md text-white rounded-3xl shadow-xl border border-white/10 p-5 sm:p-6 w-full text-center flex flex-col items-center">
+  <h3 class="text-sm sm:text-base font-extrabold text-white font-display leading-snug text-center">
     ¿Tienes una cotización de otra casa de cambio?
   </h3>
-  <p class="text-[#21F0D2] font-black text-sm sm:text-base mt-0.5 font-display text-center">
+  <p class="text-[#21F0D2] font-black text-base sm:text-lg mt-1.5 font-display text-center">
     ¡Nosotros la mejoramos!
   </p>
-  <p class="text-[10px] sm:text-[11px] text-white/70 mt-0.5 text-center">
+  <p class="text-[11px] sm:text-xs text-white/70 mt-1.5 text-center">
     Sube tu archivo y te ofrecemos una mejor tasa. <a href="#" class="text-[#12D6EB] font-bold hover:underline">Aplica TyC</a>
   </p>
 
   <label
-    class="mt-4 cursor-pointer border border-dashed rounded-xl p-3 flex flex-col items-center justify-center gap-1.5 transition-all duration-300 select-none text-white h-24 w-full"
+    class="mt-4 cursor-pointer border border-dashed rounded-xl p-3 flex flex-col items-center justify-center gap-1.5 transition-all duration-300 select-none text-white h-28 w-full"
     [ngClass]="isDragOver() ? 'border-[#12D6EB] bg-[#12D6EB]/10' : 'border-white/20 hover:border-[#12D6EB] bg-white/5 hover:bg-white/10'"
     (dragover)="onDragOver($event)"
     (dragleave)="onDragLeave($event)"

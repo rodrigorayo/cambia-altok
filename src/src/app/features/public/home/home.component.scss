@@ -39,15 +39,15 @@
 
   @media (min-width: 768px) {
     flex: 0.95;
-    min-width: 280px;
+    min-width: 320px;
     display: flex;
     align-items: flex-end;
-    transform: translateX(-88px);
+    transform: translate(-88px, -45px);
   }
 
   @media (min-width: 1024px) {
     flex: 0 1 25%;
-    min-width: 0;
+    min-width: 320px;
   }
 }
 
