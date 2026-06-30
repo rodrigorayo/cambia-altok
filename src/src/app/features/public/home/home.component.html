@@ -116,7 +116,7 @@
           <!-- Columna 3: Calculadora (30% / hero-calculator) -->
           <div class="hero-calculator relative order-3">
             <div class="relative p-3 lg:p-4 w-full max-w-[360px] mx-auto lg:mr-0 lg:ml-auto bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl shadow-xl">
-              <app-calculator></app-calculator>
+              <app-calculator (currencyChange)="tipoCambio.set($event)"></app-calculator>
             </div>
           </div>
 
