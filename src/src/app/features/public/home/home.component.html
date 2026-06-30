@@ -1,7 +1,7 @@
 
     <!-- SecciÃ³n Hero: PresentaciÃ³n y Calculadora de Cambio -->
     <header *ngIf="!isAyuda() && !isContacto()"
-      class="relative bg-gradient-to-b from-[#04142E] via-altok-night to-altok-deep text-white overflow-hidden pb-20 sm:pb-28 lg:pb-32 pt-8 sm:pt-10 lg:pt-12 px-4 sm:px-6 lg:px-8">
+      class="relative bg-gradient-to-b from-[#04142E] via-altok-night to-altok-deep text-white overflow-hidden pb-12 sm:pb-16 lg:pb-20 pt-6 sm:pt-8 lg:pt-8 px-4 sm:px-6 lg:px-8">
 
       <div [style.opacity]="tipoCambio() === 'BOB_TO_PEN' ? '0.75' : '0'"
         class="absolute inset-0 bg-[url('/assets/images/salar-de-uyuni.jpg')] bg-cover bg-center transition-opacity duration-700 pointer-events-none z-0">
@@ -117,6 +117,30 @@
           <div class="hero-calculator relative order-3">
             <div class="relative p-3 lg:p-4 w-full max-w-[360px] mx-auto lg:mr-0 lg:ml-auto bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl shadow-xl">
               <app-calculator (currencyChange)="tipoCambio.set($event)"></app-calculator>
+            </div>
+
+            <!-- Billetes flotantes versión escritorio (alineados con la calculadora) -->
+            <div
+              class="hidden lg:block absolute -right-[230px] xl:-right-[270px] -bottom-[70px] w-72 h-72 z-30 pointer-events-none select-none">
+              
+              <div
+                [ngClass]="tipoCambio() === 'BOB_TO_PEN' ? 'translate-x-0 opacity-100' : 'translate-x-[120%] opacity-0'"
+                class="absolute inset-0 transition-all duration-700 ease-out">
+                <div class="w-full h-full animate-float-sway">
+                  <img src="assets/images/bolivia_hand_cash.png" alt="Billetes Bolivianos"
+                    class="w-full h-full object-contain drop-shadow-[0_15px_30px_rgba(0,0,0,0.2)]" />
+                </div>
+              </div>
+
+              <div
+                [ngClass]="tipoCambio() === 'PEN_TO_BOB' ? 'translate-x-0 opacity-100' : 'translate-x-[120%] opacity-0'"
+                class="absolute inset-0 transition-all duration-700 ease-out">
+                <div class="w-full h-full animate-float-sway">
+                  <img src="assets/images/peru_hand_cash.png" alt="Billetes Soles"
+                    class="w-full h-full object-contain drop-shadow-[0_15px_30px_rgba(0,0,0,0.2)]" />
+                </div>
+              </div>
+
             </div>
           </div>
 
