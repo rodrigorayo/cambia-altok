@@ -1,9 +1,9 @@
 <div class="w-full relative" [ngClass]="{'theme-dark': theme() === 'dark', 'theme-light': theme() === 'light'}">
   <!-- Rate display -->
-  <div class="text-center mb-4 p-4 rounded-xl shadow-md transition-colors"
-       [ngClass]="theme() === 'dark' ? 'bg-white/5 border border-white/10 text-white backdrop-blur-sm' : 'bg-slate-100 border border-slate-200 text-slate-800'">
-    <p class="text-xs uppercase tracking-widest font-black text-white/70" [ngClass]="theme() === 'dark' ? 'text-white/80' : 'text-slate-500'">Tipo de Cambio BOB/PEN</p>
-    <p class="text-xl sm:text-2xl font-extrabold mt-1.5 flex items-center justify-center gap-4">
+  <div class="text-center mb-4 text-white bg-white/5 border border-white/10 rounded-xl p-3 backdrop-blur-sm shadow-md"
+       [ngClass]="theme() === 'dark' ? 'bg-white/5 border-white/10 text-white' : 'bg-slate-100 border-slate-200 text-slate-800'">
+    <p class="text-[10px] uppercase tracking-widest font-black" [ngClass]="theme() === 'dark' ? 'text-white/80' : 'text-slate-500'">Tipo de Cambio del boliviano hoy en Perú</p>
+    <p class="text-lg sm:text-xl font-extrabold mt-1.5 flex items-center justify-center gap-4">
       @if (effectiveRate()) {
         <span>Compra: <span class="font-black text-2xl sm:text-3xl text-[#21F0D2]" [ngClass]="theme() === 'dark' ? 'text-[#21F0D2]' : 'text-[#00A651]'">{{ effectiveRate()!.bobToPen | number:'1.3-3' }}</span></span>
         <span class="font-light" [ngClass]="theme() === 'dark' ? 'text-white/20' : 'text-slate-300'">|</span>
@@ -26,8 +26,8 @@
                [ngClass]="theme() === 'dark' ? 'text-white placeholder-white/60' : 'text-slate-900 placeholder-slate-400'" />
       </div>
       <button (click)="toggleCurrency()"
-              class="w-[150px] flex items-center justify-center gap-2.5 font-bold font-display shrink-0 border-y border-r border-l rounded-r-xl cursor-pointer transition-colors"
-              [ngClass]="theme() === 'dark' ? 'bg-black/35 text-white border-transparent border-l-white/20' : 'bg-[#0f172a] text-white border-transparent'">
+              class="w-[150px] flex items-center justify-center gap-2.5 font-bold font-display shrink-0 border-y border-r border-l rounded-r-xl cursor-pointer transition-colors border-transparent"
+              [ngClass]="theme() === 'dark' ? 'bg-black/35 text-white border-l-white/20' : 'bg-[#0f172a] text-white'">
         <span class="w-[36px] h-[24px] rounded shadow-sm overflow-hidden block shrink-0">
           <img [src]="selectedCurrency().value === 'BOB' ? 'img/banks/bo/flag.png' : 'img/banks/pe/flag.png'" class="w-full h-full object-cover"/>
         </span>
@@ -38,9 +38,11 @@
     <!-- Swap icon -->
     <div class="absolute right-[150px] top-[104px] -translate-y-1/2 translate-x-1/2 z-10">
       <button (click)="onSwapClick()"
-              class="w-8 h-8 rounded-full flex items-center justify-center shadow-md hover:shadow-lg transition-all active:scale-95 duration-200 cursor-pointer border"
+              class="w-10 h-10 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all active:scale-95 duration-200 cursor-pointer border"
               [ngClass]="theme() === 'dark' ? 'bg-[#04142E] hover:bg-slate-800 border-white/20 text-white' : 'bg-white hover:bg-slate-50 border-slate-300 text-slate-700'">
-        <i class="pi pi-arrows-v text-sm transition-transform duration-500 ease-out" [style.transform]="'rotate(' + swapRotation() + 'deg)'"></i>
+        <svg class="w-5 h-5 transition-transform duration-500 ease-out" [style.transform]="'rotate(' + swapRotation() + 'deg)'" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 7.5L7.5 3m0 0L12 7.5M7.5 3v13.5m13.5 0L16.5 21m0 0L12 16.5m4.5 4.5V7.5" />
+        </svg>
       </button>
     </div>
 
@@ -54,8 +56,8 @@
           {{ convertedAmount() | number:'1.2-2' }}
         </p>
       </div>
-      <div class="w-[150px] flex items-center justify-center gap-2.5 font-bold font-display shrink-0 border-y border-r border-l rounded-r-xl"
-           [ngClass]="theme() === 'dark' ? 'bg-black/35 text-white border-transparent border-l-white/20' : 'bg-[#0f172a] text-white border-transparent'">
+      <div class="w-[150px] flex items-center justify-center gap-2.5 font-bold font-display shrink-0 border-y border-r border-l rounded-r-xl border-transparent"
+           [ngClass]="theme() === 'dark' ? 'bg-black/35 text-white border-l-white/20' : 'bg-[#0f172a] text-white'">
         <span class="w-[36px] h-[24px] rounded shadow-sm overflow-hidden block shrink-0">
           <img [src]="targetCurrency() === 'BOB' ? 'img/banks/bo/flag.png' : 'img/banks/pe/flag.png'" class="w-full h-full object-cover"/>
         </span>
@@ -101,4 +103,19 @@
       }
     </div>
   }
+
+  <div class="mt-5">
+    <button class="w-full bg-altok-turquoise hover:bg-altok-cyan text-altok-night font-extrabold py-3.5 px-6 rounded-full font-display shadow-lg shadow-altok-turquoise/15 hover:shadow-xl transition-all duration-300 uppercase tracking-wider text-xs active:scale-[0.99] border-none cursor-pointer">
+      REGÍSTRATE AHORA
+    </button>
+  </div>
+  
+  <div class="flex items-start gap-2 mt-4 text-[11px] leading-normal px-1" [ngClass]="theme() === 'dark' ? 'text-white/90' : 'text-slate-500'">
+    <svg class="w-4 h-4 text-altok-cyan shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 111.085 1.085l-.04.042m0 0a.75.75 0 11-1.085-1.085l.04-.042m0 0a3.375 3.375 0 100-6.75 3.375 3.375 0 000 6.75zM21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+    </svg>
+    <span>
+      Solicita una tasa preferencial por montos mayores a <strong [ngClass]="theme() === 'dark' ? 'text-white' : 'text-slate-800'">$5,000</strong> o <strong [ngClass]="theme() === 'dark' ? 'text-white' : 'text-slate-800'">S/. 18,000</strong>.
+    </span>
+  </div>
 </div>
